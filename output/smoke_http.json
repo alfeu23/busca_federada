@@ -1,0 +1,2887 @@
+[
+  {
+    "id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+    "status": "concluida",
+    "created_at": "2026-10-25T12:22:27.195541+00:00",
+    "finished_at": "2026-10-25T12:22:27.202381+00:00",
+    "snapshot": {
+      "parameters": {
+        "act": "nascimento",
+        "purpose": "localizar_nascimento_sintetico",
+        "region": null,
+        "year": null,
+        "has_token": true
+      },
+      "dataset_version": "synthetic-v2-seed-42",
+      "prioritizer_version": "regras-v1",
+      "route_version": "ref06-nascimento-v1",
+      "policy": {
+        "fraction": 0.5,
+        "batch_size": 3,
+        "concurrency": 4,
+        "deadline_ms": 5000,
+        "node_timeout_ms": 800,
+        "version": "ref06-nascimento-v1"
+      },
+      "budget": 15,
+      "eligible": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "ordered": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "nodes": [
+        {
+          "id": "N-00",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-01",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-02",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-03",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-04",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-05",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-06",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-07",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-08",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-09",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-10",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-11",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-12",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-13",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-14",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-15",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-16",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-17",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-18",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-19",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-20",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-21",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-22",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-23",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-24",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-25",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-26",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-27",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-28",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-29",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        }
+      ]
+    },
+    "result": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "confirmed": [
+        {
+          "id": "REC-0000",
+          "act": "nascimento"
+        }
+      ],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 0.007833999916329049,
+          "reason": "primeira_rodada",
+          "eligible_count": 30,
+          "budget": 15
+        },
+        {
+          "type": "contact",
+          "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.708625000603206,
+          "node": "N-01",
+          "state": "sem_resultado",
+          "duration_ms": 4.642375000003085,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 126,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.752750000079686,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 4.676999999901454,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 126,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.787959000168485,
+          "node": "N-00",
+          "state": "candidatos",
+          "duration_ms": 4.7446669996134005,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 126,
+          "response_bytes": 90
+        },
+        {
+          "type": "termination",
+          "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.829625000638771,
+          "state": "encontrado",
+          "reason": "correspondencia_suficiente",
+          "attempts": 3,
+          "budget": 15
+        }
+      ],
+      "route_version": "ref06-nascimento-v1",
+      "model_version": null,
+      "elapsed_ms": 4.828709000321396,
+      "query_id": "87df00a9-3e6c-405d-8189-29e2d2047224",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref06-nascimento-v1",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "correspondencia_suficiente"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "expansao_nao_executada"
+        }
+      ],
+      "route_complete": true,
+      "confirmed_sources": {
+        "REC-0000": [
+          "N-00"
+        ]
+      },
+      "candidate_sources": {},
+      "request_bytes": 378,
+      "response_bytes": 166,
+      "metrics": {
+        "contacted_nodes": 3,
+        "elapsed_ms": 4.828709000321396,
+        "expansions": 0,
+        "transmitted_fields": 12,
+        "request_bytes": 378,
+        "response_bytes": 166
+      }
+    }
+  },
+  {
+    "id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+    "status": "concluida",
+    "created_at": "2026-10-25T12:22:27.207823+00:00",
+    "finished_at": "2026-10-25T12:22:27.222687+00:00",
+    "snapshot": {
+      "parameters": {
+        "act": "nascimento",
+        "purpose": "localizar_nascimento_sintetico",
+        "region": null,
+        "year": null,
+        "has_token": true
+      },
+      "dataset_version": "synthetic-v2-seed-42",
+      "prioritizer_version": "regras-v1",
+      "route_version": "ref06-nascimento-v1",
+      "policy": {
+        "fraction": 0.25,
+        "batch_size": 3,
+        "concurrency": 4,
+        "deadline_ms": 5000,
+        "node_timeout_ms": 800,
+        "version": "ref06-nascimento-v1"
+      },
+      "budget": 8,
+      "eligible": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "ordered": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "nodes": [
+        {
+          "id": "N-00",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-01",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-02",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-03",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-04",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-05",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-06",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-07",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-08",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-09",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-10",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-11",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-12",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-13",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-14",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-15",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-16",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-17",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-18",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-19",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-20",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-21",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-22",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-23",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-24",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-25",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-26",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-27",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-28",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-29",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        }
+      ]
+    },
+    "result": {
+      "state": "inconclusivo",
+      "reason": "orcamento_esgotado",
+      "confirmed": [],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 0.006332999873848166,
+          "reason": "primeira_rodada",
+          "eligible_count": 30,
+          "budget": 8
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.523833000348532,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 4.489957999794569,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.558167000141111,
+          "node": "N-01",
+          "state": "sem_resultado",
+          "duration_ms": 4.511042000558518,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.653666999729467,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 4.59933300044213,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.692792000241752,
+          "round": 2,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-03",
+            "N-04",
+            "N-05"
+          ],
+          "remaining_budget": 5,
+          "remaining_ms": 4995.308249999653
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 8.925250000174856,
+          "node": "N-03",
+          "state": "sem_resultado",
+          "duration_ms": 4.178082999715116,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 8.958207999967271,
+          "node": "N-04",
+          "state": "sem_resultado",
+          "duration_ms": 4.183833999377384,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.043332999681297,
+          "node": "N-05",
+          "state": "sem_resultado",
+          "duration_ms": 4.243375000442029,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.129957999903127,
+          "round": 3,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-06",
+            "N-07"
+          ],
+          "remaining_budget": 2,
+          "remaining_ms": 4990.874332999738
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.677750000169908,
+          "node": "N-06",
+          "state": "sem_resultado",
+          "duration_ms": 4.490375000386848,
+          "round": 3,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.714249999793537,
+          "node": "N-07",
+          "state": "sem_resultado",
+          "duration_ms": 4.514499999459076,
+          "round": 3,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.777125000160595,
+          "state": "inconclusivo",
+          "reason": "orcamento_esgotado",
+          "attempts": 8,
+          "budget": 8
+        }
+      ],
+      "route_version": "ref06-nascimento-v1",
+      "model_version": null,
+      "elapsed_ms": 13.775958000223909,
+      "query_id": "5ff37390-20fd-46b2-966a-5be84b2988dc",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref06-nascimento-v1",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "inconclusiva",
+          "reason": "orcamento_esgotado"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "concluida",
+          "reason": "expansao_executada"
+        }
+      ],
+      "route_complete": false,
+      "confirmed_sources": {},
+      "candidate_sources": {},
+      "request_bytes": 992,
+      "response_bytes": 304,
+      "metrics": {
+        "contacted_nodes": 8,
+        "elapsed_ms": 13.775958000223909,
+        "expansions": 2,
+        "transmitted_fields": 32,
+        "request_bytes": 992,
+        "response_bytes": 304
+      }
+    }
+  },
+  {
+    "id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+    "status": "concluida",
+    "created_at": "2026-10-25T12:22:27.226490+00:00",
+    "finished_at": "2026-10-25T12:22:27.272521+00:00",
+    "snapshot": {
+      "parameters": {
+        "act": "nascimento",
+        "purpose": "localizar_nascimento_sintetico",
+        "region": null,
+        "year": null,
+        "has_token": true
+      },
+      "dataset_version": "synthetic-v2-seed-42",
+      "prioritizer_version": "regras-v1",
+      "route_version": "ref06-nascimento-v1",
+      "policy": {
+        "fraction": 1.0,
+        "batch_size": 3,
+        "concurrency": 4,
+        "deadline_ms": 5000,
+        "node_timeout_ms": 800,
+        "version": "ref06-nascimento-v1"
+      },
+      "budget": 30,
+      "eligible": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "ordered": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "nodes": [
+        {
+          "id": "N-00",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-01",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-02",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-03",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-04",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-05",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-06",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-07",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-08",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-09",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-10",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-11",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-12",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-13",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-14",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-15",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-16",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-17",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-18",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-19",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-20",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-21",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-22",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-23",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-24",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R1",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-25",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R2",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-26",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R3",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-27",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R4",
+          "year_start": 1900,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-28",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R5",
+          "year_start": 1930,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        },
+        {
+          "id": "N-29",
+          "acts": [
+            "nascimento",
+            "casamento",
+            "obito"
+          ],
+          "region": "R6",
+          "year_start": 1960,
+          "year_end": 2026,
+          "enabled": true,
+          "behavior": "normal",
+          "delay_ms": 2
+        }
+      ]
+    },
+    "result": {
+      "state": "nao_encontrado_no_escopo",
+      "reason": "nos_esgotados_sem_correspondencia",
+      "confirmed": [],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27",
+        "N-28",
+        "N-29"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 0.005707999662263319,
+          "reason": "primeira_rodada",
+          "eligible_count": 30,
+          "budget": 30
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.652249999708147,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 4.613791999872774,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.685875000177475,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 4.625624999789579,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.708458000095561,
+          "node": "N-01",
+          "state": "sem_resultado",
+          "duration_ms": 4.655416000787227,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 4.7750409994478105,
+          "round": 2,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-03",
+            "N-04",
+            "N-05"
+          ],
+          "remaining_budget": 27,
+          "remaining_ms": 4995.225708999897
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.017749999657099,
+          "node": "N-03",
+          "state": "sem_resultado",
+          "duration_ms": 4.213875000459666,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.050040999682096,
+          "node": "N-04",
+          "state": "sem_resultado",
+          "duration_ms": 4.23541700001806,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.20124999993277,
+          "node": "N-05",
+          "state": "sem_resultado",
+          "duration_ms": 4.379250000056345,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 9.248624999599997,
+          "round": 3,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-06",
+            "N-07",
+            "N-08"
+          ],
+          "remaining_budget": 24,
+          "remaining_ms": 4990.752083999723
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.592207999863604,
+          "node": "N-06",
+          "state": "sem_resultado",
+          "duration_ms": 4.317459000048984,
+          "round": 3,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.719165999646066,
+          "node": "N-07",
+          "state": "sem_resultado",
+          "duration_ms": 4.429915999935474,
+          "round": 3,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.748708000093757,
+          "node": "N-08",
+          "state": "sem_resultado",
+          "duration_ms": 4.452459000276576,
+          "round": 3,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 13.836500000252272,
+          "round": 4,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-09",
+            "N-10",
+            "N-11"
+          ],
+          "remaining_budget": 21,
+          "remaining_ms": 4986.164292000467
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 17.875124999591208,
+          "node": "N-09",
+          "state": "sem_resultado",
+          "duration_ms": 4.0085419996103155,
+          "round": 4,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 17.96162499977072,
+          "node": "N-10",
+          "state": "sem_resultado",
+          "duration_ms": 4.0837919996192795,
+          "round": 4,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 18.158207999476872,
+          "node": "N-11",
+          "state": "sem_resultado",
+          "duration_ms": 4.27258299987443,
+          "round": 4,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 18.2825829997455,
+          "round": 5,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-12",
+            "N-13",
+            "N-14"
+          ],
+          "remaining_budget": 18,
+          "remaining_ms": 4981.723167000382
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 22.594125000068743,
+          "node": "N-12",
+          "state": "sem_resultado",
+          "duration_ms": 4.253084000083618,
+          "round": 5,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 22.74745799968514,
+          "node": "N-13",
+          "state": "sem_resultado",
+          "duration_ms": 4.392709000057948,
+          "round": 5,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 22.7764159999424,
+          "node": "N-14",
+          "state": "sem_resultado",
+          "duration_ms": 4.414375000123982,
+          "round": 5,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 22.82283299973642,
+          "round": 6,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-15",
+            "N-16",
+            "N-17"
+          ],
+          "remaining_budget": 15,
+          "remaining_ms": 4977.178125000137
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 26.854165999793622,
+          "node": "N-15",
+          "state": "sem_resultado",
+          "duration_ms": 3.987500000221189,
+          "round": 6,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 26.961874999869906,
+          "node": "N-16",
+          "state": "sem_resultado",
+          "duration_ms": 4.081666999809386,
+          "round": 6,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 27.061083000262443,
+          "node": "N-17",
+          "state": "sem_resultado",
+          "duration_ms": 4.1736249995665275,
+          "round": 6,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 27.18262500002311,
+          "round": 7,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-18",
+            "N-19",
+            "N-20"
+          ],
+          "remaining_budget": 12,
+          "remaining_ms": 4972.820500000125
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 31.528165999588964,
+          "node": "N-18",
+          "state": "sem_resultado",
+          "duration_ms": 4.286667000087618,
+          "round": 7,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 31.63849999964441,
+          "node": "N-19",
+          "state": "sem_resultado",
+          "duration_ms": 4.384625000056985,
+          "round": 7,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 31.86249999998836,
+          "node": "N-20",
+          "state": "sem_resultado",
+          "duration_ms": 4.6013749997655395,
+          "round": 7,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 31.911041000057594,
+          "round": 8,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-21",
+            "N-22",
+            "N-23"
+          ],
+          "remaining_budget": 9,
+          "remaining_ms": 4968.089916999816
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 35.987540999485645,
+          "node": "N-21",
+          "state": "sem_resultado",
+          "duration_ms": 4.044333000820188,
+          "round": 8,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 36.01366600014444,
+          "node": "N-22",
+          "state": "sem_resultado",
+          "duration_ms": 4.057917000864109,
+          "round": 8,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 36.2101660002736,
+          "node": "N-23",
+          "state": "sem_resultado",
+          "duration_ms": 4.245957999955863,
+          "round": 8,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 36.25983300025837,
+          "round": 9,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-24",
+            "N-25",
+            "N-26"
+          ],
+          "remaining_budget": 6,
+          "remaining_ms": 4963.741000000482
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 40.215625000200816,
+          "node": "N-24",
+          "state": "sem_resultado",
+          "duration_ms": 3.92720800027746,
+          "round": 9,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 40.241749999950116,
+          "node": "N-25",
+          "state": "sem_resultado",
+          "duration_ms": 3.9419579998138943,
+          "round": 9,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 40.381290999903285,
+          "node": "N-26",
+          "state": "sem_resultado",
+          "duration_ms": 4.074458999639319,
+          "round": 9,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 40.443832999699225,
+          "round": 10,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-27",
+            "N-28",
+            "N-29"
+          ],
+          "remaining_budget": 3,
+          "remaining_ms": 4959.556792000512
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 44.43729099966731,
+          "node": "N-27",
+          "state": "sem_resultado",
+          "duration_ms": 3.965375000007043,
+          "round": 10,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 44.46516600000905,
+          "node": "N-28",
+          "state": "sem_resultado",
+          "duration_ms": 3.981750000093598,
+          "round": 10,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 44.6172909996676,
+          "node": "N-29",
+          "state": "sem_resultado",
+          "duration_ms": 4.12683400008973,
+          "round": 10,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 124,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+          "route_version": "ref06-nascimento-v1",
+          "policy_version": "ref06-nascimento-v1",
+          "model_version": null,
+          "elapsed_ms": 44.74979099995835,
+          "state": "nao_encontrado_no_escopo",
+          "reason": "nos_esgotados_sem_correspondencia",
+          "attempts": 30,
+          "budget": 30
+        }
+      ],
+      "route_version": "ref06-nascimento-v1",
+      "model_version": null,
+      "elapsed_ms": 44.74733299957734,
+      "query_id": "be8216e0-e5f2-4667-8734-3f34e094d97e",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref06-nascimento-v1",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "sem_resultado",
+          "reason": "nos_esgotados_sem_correspondencia"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "concluida",
+          "reason": "expansao_executada"
+        }
+      ],
+      "route_complete": false,
+      "confirmed_sources": {},
+      "candidate_sources": {},
+      "request_bytes": 3720,
+      "response_bytes": 1140,
+      "metrics": {
+        "contacted_nodes": 30,
+        "elapsed_ms": 44.74733299957734,
+        "expansions": 9,
+        "transmitted_fields": 120,
+        "request_bytes": 3720,
+        "response_bytes": 1140
+      }
+    }
+  }
+]

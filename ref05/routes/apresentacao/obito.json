@@ -1,0 +1,65 @@
+{
+  "act": "obito",
+  "version": "ref05-obito-v2",
+  "purpose": "localizar_obito_sintetico",
+  "request_fields": [
+    "id",
+    "act",
+    "purpose",
+    "token"
+  ],
+  "steps": [
+    {
+      "id": "localizar_registro",
+      "kind": "obrigatoria",
+      "condition": "sempre"
+    },
+    {
+      "id": "resumir_candidatos",
+      "kind": "opcional",
+      "condition": "existem_candidatos"
+    },
+    {
+      "id": "expandir_busca",
+      "kind": "condicional",
+      "condition": "evidencia_insuficiente_com_limites"
+    }
+  ],
+  "policy": {
+    "fraction": 1.0,
+    "batch_size": 3,
+    "concurrency": 4,
+    "deadline_ms": 5000,
+    "node_timeout_ms": 800
+  },
+  "verifications": [
+    {
+      "id": "obito_tipo_ato",
+      "label": "Conferir tipo do registro de obito",
+      "rule": "tipo_ato",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "obito_identificacao",
+      "label": "Conferir chave sintética de identificação",
+      "rule": "identificacao",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "obito_periodo",
+      "label": "Conferir ano do óbito",
+      "rule": "periodo",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "obito_regiao",
+      "label": "Comparar região do óbito",
+      "rule": "regiao",
+      "required": false,
+      "condition": "regiao_informada"
+    }
+  ]
+}

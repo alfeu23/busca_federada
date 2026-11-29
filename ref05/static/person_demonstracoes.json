@@ -1,0 +1,46 @@
+[
+  {
+    "label": "Pessoa: nome parcial",
+    "act": "nascimento",
+    "person": {
+      "name": "Ana 00"
+    },
+    "budget_fraction": 1
+  },
+  {
+    "label": "Pessoa: acentos e pistas ausentes",
+    "act": "nascimento",
+    "person": {
+      "name": "JOAO SINTETICO"
+    },
+    "budget_fraction": 1
+  },
+  {
+    "label": "Pessoa: homônimos",
+    "act": "nascimento",
+    "person": {
+      "name": "Ana Sintético 00",
+      "year": 2000,
+      "region": "sc-florianopolis"
+    },
+    "budget_fraction": 1
+  },
+  {
+    "label": "Pessoa: pistas conflitantes",
+    "act": "nascimento",
+    "person": {
+      "name": "Ana 00",
+      "year": 2026,
+      "region": "pr-sao-jose-dos-pinhais"
+    },
+    "budget_fraction": 1
+  },
+  {
+    "label": "Pessoa: nenhum candidato",
+    "act": "nascimento",
+    "person": {
+      "name": "Pessoa Inexistente"
+    },
+    "budget_fraction": 1
+  }
+]

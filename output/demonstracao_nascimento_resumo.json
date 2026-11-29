@@ -1,0 +1,37 @@
+{
+  "query_id": "Q-nascimento",
+  "purpose": "localizar_nascimento_sintetico",
+  "state": "encontrado",
+  "reason": "correspondencia_suficiente",
+  "contacted": [
+    "N-01",
+    "N-02",
+    "N-03",
+    "N-04",
+    "N-05",
+    "N-06"
+  ],
+  "checklist": [
+    {
+      "step": "localizar_registro",
+      "kind": "obrigatoria",
+      "state": "concluida",
+      "reason": "correspondencia_suficiente"
+    },
+    {
+      "step": "resumir_candidatos",
+      "kind": "opcional",
+      "state": "concluida",
+      "reason": "candidatos_preservados"
+    },
+    {
+      "step": "expandir_busca",
+      "kind": "condicional",
+      "state": "concluida",
+      "reason": "expansao_executada"
+    }
+  ],
+  "route_complete": true,
+  "route_version": "ref05-nascimento-v1",
+  "model_version": null
+}

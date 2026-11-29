@@ -1,0 +1,24 @@
+{
+  "generator": "fake-person-v1",
+  "faker_version": "40.40.0",
+  "locale": "pt_BR",
+  "seed": 20261122,
+  "records": 1000000,
+  "nodes": 60,
+  "missing_rate": 0.1,
+  "homonym_rate": 0.2,
+  "batch_id": "4f76a008be0f7faf",
+  "synthetic": true,
+  "acts": {
+    "nascimento": 333334,
+    "casamento": 333333,
+    "obito": 333333
+  },
+  "missing_fields": {
+    "name": 99695,
+    "event_year": 100039,
+    "region": 99682
+  },
+  "expected_candidates_scope": "This generated batch only; all nodes healthy and fully searched.",
+  "file_bytes": 250032198
+}

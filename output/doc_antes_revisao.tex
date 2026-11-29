@@ -1,0 +1,1549 @@
+
+\\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{times}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    citecolor=blue,
+    pdftitle={Relatório de PoC - INE5448},
+    pdfpagemode=FullScreen,
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    commentstyle=\color{gray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+        {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+        {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+        {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+        {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+        {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+        {ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+
+\lstdefinelanguage{yaml}{
+  keywords={true,false,null,y,n},
+  keywordstyle=\color{blue}\bfseries,
+  basicstyle=\ttfamily\small,
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  moredelim=[l][\color{orange}]{\&},
+  moredelim=[l][\color{magenta}]{*},
+  moredelim=**[il][\color{green}]{:},
+  morestring=[b]',
+  morestring=[b]",
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+    {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+
+
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\addbibresource{referencias_ref05.bib}
+
+\title{\textbf{Busca Federada Inteligente por Tipo de Ato}}
+\author{Pedro Alfeu Wolff Lemos \and Gabriel Holstein Meireles}
+
+\date{\small 25 de setembro de 2026}
+
+\usepackage{array,longtable,xurl}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\lstlistingname}{Listagem}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento especifica uma prova de conceito (PoC) para a busca federada de registros sintéticos de nascimento, casamento e óbito em serventias simuladas. O problema investigado é selecionar quais nós consultar e em que ordem, considerando tipo de ato, região e período de cobertura, sem reduzir de forma relevante a capacidade de localizar registros. Primeiro, será construída uma federação fictícia com a posição verdadeira de cada registro conhecida. Uma busca exaustiva em todos os nós elegíveis estabelecerá a referência de cobertura, uma regra determinística e um modelo probabilístico interpretável servirão de alternativas de priorização. A estratégia proposta realizará consultas progressivas, expandirá a busca quando a evidência for insuficiente e respeitará um orçamento máximo definido por política. A avaliação terá cenários de informação completa, parcial e ambígua, além de nós indisponíveis, cobertura desigual e metadados incorretos. Serão medidos localização, quantidade de nós consultados, latência, necessidade de expansão e exposição de dados. O sistema registrará a versão da rota e os motivos de cada decisão. O modelo de IA alterará somente a ordem dos nós, sem determinar a validade de um ato. Os resultados permanecem em aberto: os critérios, controles e experimentos aqui descritos permitirão verificar se há uma redução de custo compatível com a manutenção da cobertura no ambiente simulado.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} busca federada, seleção de fontes, registro civil, aprendizado de máquina, segurança, privacidade.
+
+
+\tableofcontents
+
+\newpage
+
+\section{Introdução}
+\label{sec:introducao}
+
+A REF-05 será estudada como um problema de seleção de fontes. Há precedentes de seleção de coleções em recuperação distribuída de informação \cite{ref1,ref2}; sua aplicação a uma federação fictícia de serventias exige, neste projeto, regras próprias de cobertura, auditoria e limite de acesso. A hipótese de trabalho é que uma ordenação informada por metadados, seguida por expansão progressiva, consiga reduzir consultas sem perda substancial de localização nos cenários definidos.
+
+O trabalho é uma proposta de implementação e experimento. Quantidades, limiares e tecnologias indicados adiante são parâmetros iniciais de projeto, que serão congelados antes da avaliação final; não constituem resultados já observados.
+
+\subsection{Motivação}
+
+Em um sistema de Registro Eletrônico Federado (REF), as informações necessárias para responder a uma consulta podem estar distribuídas por serventias. O tipo de ato, a localidade e a época aproximada oferecem pistas para escolher onde procurar; entretanto, tais pistas podem ser incompletas ou estar erradas. Consultar todos os nós tende a elevar o número de requisições, a carga da federação e a quantidade de fontes que recebem dados da consulta. Consultar somente um pequeno conjunto de nós pode deixar de localizar registros.
+
+\subsection{Objetivos}
+
+O objetivo geral é reduzir o número de nós consultados sem comprometer de forma significativa a localização dos registros que a busca exaustiva consegue encontrar. Para isso, o projeto deverá:
+
+\begin{enumerate}
+
+\item 
+
+modelar uma federação fictícia e gerar registros e consultas sintéticos com verdade de referência conhecida;
+
+\item 
+
+implementar a consulta exaustiva, uma ordenação por regras e uma ordenação por modelo probabilístico;
+
+\item 
+
+implementar expansão progressiva com orçamento, prazo e motivos registrados para cada contato com um nó;
+
+\item 
+
+comparar localização, custo, latência e exposição em cenários normais, difíceis e adversariais;
+
+\item 
+
+documentar limites de generalização e medidas de segurança e privacidade necessárias antes de qualquer uso real.
+
+\end{enumerate}
+
+\begin{description}
+
+\item[P1.] 
+
+Qual redução de nós consultados é possível, em comparação à busca exaustiva, para uma mesma taxa de localização?
+
+\item[P2.] 
+
+Uma priorização probabilística supera uma rota determinística que usa os mesmos metadados e o mesmo orçamento?
+
+\item[P3.] 
+
+Como consultas incompletas, falhas de nós, cobertura desigual e metadados adversariais afetam cobertura, latência e exposição?
+
+\end{description}
+
+\subsection{Descrição do Problema}
+
+O problema técnico consiste em selecionar fontes antes de conhecer suas respostas. Região, período e tipo de ato oferecem pistas, mas a ausência de atributos, a ambiguidade, a cobertura desigual, as falhas e os metadados incorretos tornam essa seleção incerta. Consultar poucos nós pode perder registros; consultar todos amplia custo e exposição. A priorização deve operar somente sobre nós autorizados e respeitar um orçamento explícito.
+
+\section{Fundamentação Teórica e Estado da Arte}
+\label{sec:fundamentacao}
+
+Uma busca federada encaminha a consulta a múltiplas fontes e reúne suas respostas. A seleção de fontes tenta estimar, antes de consultar o conteúdo, quais fontes têm maior chance de oferecer uma resposta útil \cite{ref1,ref2}. Na REF-05, a fonte é um nó fictício; a evidência disponível antes da consulta inclui metadados de cobertura por ato, região e tempo. Não se pressupõe a existência de um índice global com os registros de todas as serventias.
+
+\subsection{Técnicas Relevantes para o Problema}
+
+A seleção de coleções em recuperação distribuída de informação fundamenta a comparação entre busca exaustiva e priorização de fontes \cite{ref1,ref2}. Na PoC, essa ideia será aplicada a nós sintéticos com cadastro de cobertura.
+
+\subsubsection{Abordagens Clássicas}
+
+Regras podem priorizar nós cuja área e período coincidam com a consulta. São transparentes e constituem uma comparação necessária com a IA. A dificuldade está em casos ambíguos, metadados desatualizados e concentração de registros em certas regiões.
+
+\subsubsection{Abordagens Baseadas em ML/DL}
+
+Um classificador tabular pode estimar a probabilidade de um nó conter um registro pertinente, com base somente em informações disponíveis antes de consultá-lo. Uma regressão logística regularizada é o primeiro modelo proposto, pela simplicidade e possibilidade de explicar a contribuição dos atributos. Se a qualidade das probabilidades for relevante para limiares, sua calibração será avaliada no conjunto de validação \cite{ref4,ref5}.
+
+O projeto utiliza aprendizado de máquina tabular; não prevê redes profundas. Os dados serão sintéticos e o modelo inicial será implementado com scikit-learn.
+
+\subsection{Explicabilidade em Modelos de IA}
+
+Para cada consulta, serão armazenados os atributos usados, a pontuação e a versão da rota. A explicação poderá informar, por exemplo, que houve compatibilidade de ato e de período, mas não de região. A pontuação ordena fontes; a aceitação de uma resposta dependerá de uma regra separada de correspondência entre consulta e registro sintético. O projeto não atribui validade jurídica a atos nem automatiza decisões sobre pessoas.
+
+\subsection{Segurança e Privacidade em Sistemas de IA}
+
+O ator de risco é um cliente que tenta consultar repetidamente a federação, um nó que fornece metadados ou resultados incorretos, ou um operador que altera indevidamente a política de roteamento. Embora todos os registros sejam artificiais, esses cenários ajudam a localizar fragilidades de desenho.
+
+\subsubsection{Ataques Adversariais}
+
+As ameaças consideradas incluem enumeração por consultas repetidas, manipulação de metadados e alteração indevida da rota. Os controles previstos são autenticação de teste, limites de taxa e orçamento, validação dos contratos e versionamento da política. Os cenários adversariais serão simulados localmente.
+
+\subsubsection{Conformidade com a LGPD}
+
+Com dados pessoais reais, teriam de ser examinadas a finalidade, a necessidade, a transparência, a não discriminação e as medidas de segurança previstas nos arts. 6º e 46 da LGPD \cite{ref3}. Neste estudo, tais princípios orientam o desenho; a tabela de conformidade na Seção~\ref{sec:checklist} não afirma certificação jurídica ou conformidade de uma implantação real.
+
+\subsection{Gaps e Oportunidades}
+
+A contribuição pretendida é um protocolo reproduzível para estudar, no cenário REF-05, o compromisso entre cobertura, consultas e exposição, com limites explícitos de expansão. A PoC não demonstrará desempenho ou conformidade de uma federação real apenas por apresentar bons resultados em dados gerados artificialmente.
+
+\begin{enumerate}
+\item Avaliar a seleção de fontes em uma federação sintética com cobertura desigual e pistas incompletas.
+\item Medir conjuntamente localização, custo, latência e exposição sob limites explícitos de expansão.
+\item Examinar decisões e falhas com trilhas de auditoria e comparações reproduzíveis.
+\end{enumerate}
+
+Esses pontos delimitam oportunidades de investigação da PoC, sem afirmar que sejam lacunas inéditas em toda a literatura.
+
+\section{Objetivos e Métricas de Sucesso}
+\label{sec:objetivos}
+
+A avaliação verificará o compromisso entre localização e custo de consulta, mantendo iguais as condições de comparação.
+
+\subsection{Objetivos do Estudo}
+
+\begin{itemize}
+\item Localizar ao menos 95\% das consultas localizáveis pela referência, como meta inicial a confirmar antes do teste.
+\item Reduzir em ao menos 30\% o número médio de nós contatados, mantendo a meta de localização.
+\item Comparar regras, IA e ordenação aleatória sob o mesmo orçamento e relatar diferenças por tipo de ato, região e cenário.
+\end{itemize}
+
+\subsection{Métricas de Sucesso}
+
+Considere $Q$ o conjunto de consultas de teste; $E(q)$, os nós elegíveis pela política de acesso; $N_q=|E(q)|$; $V(q)$, os nós efetivamente contatados (inclusive tentativas que terminam em erro); e $B(q)$, os registros relevantes encontrados pela busca exaustiva sob as mesmas condições de disponibilidade. Um registro localizado pela estratégia $s$ pertence ao conjunto $R_s(q)$. Se $B(q)=\varnothing$, o caso será analisado separadamente como ``sem registro alcançável'', para evitar divisão por zero e confundir ausência com falha da priorização.
+
+Serão traçadas curvas de localização versus orçamento de consultas, além de desagregações por tipo de ato, região e cenário. Uma meta inicial e testável, sujeita a confirmação antes dos testes, é localizar ao menos 95\% das consultas localizáveis pela referência enquanto reduz em ao menos 30\% o número médio de nós contatados. Se a meta não for atingida, o resultado negativo será reportado. Não será escolhido um orçamento após olhar o conjunto de teste.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+\caption{Métricas planejadas e interpretação.}\\
+\toprule
+\textbf{Métrica} & \textbf{Definição e finalidade} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Métrica} & \textbf{Definição e finalidade} \\ \midrule
+\endhead
+Localização relativa & Fração das consultas com $B(q)\neq\varnothing$ em que $R_s(q)\cap B(q)\neq\varnothing$. Mede o sucesso frente ao que era alcançável na busca exaustiva. \\[4pt]
+Cobertura dos registros & Média de $|R_s(q)\cap B(q)|/|B(q)|$ para consultas com $B(q)\neq\varnothing$; identifica perdas quando há mais de um registro pertinente. \\[4pt]
+Nós por consulta & Média e percentis de $|V(q)|$; mede o custo de fan-out, incluindo chamadas que falharam. \\[4pt]
+Consultas evitadas & Média de $1-|V(q)|/N_q$; apresenta a redução relativa ao universo elegível da mesma consulta. \\[4pt]
+Latência & Tempo de ponta a ponta e percentis 50 e 95, sob a mesma simulação de atraso e o mesmo limite de concorrência para todas as estratégias. \\[4pt]
+Expansão e exposição & Fração de buscas que passam da primeira rodada; total de nós contatados e campos de consulta transmitidos a cada nó. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\section{Escopo da Solução e Requisitos}
+\label{sec:escopo}
+
+A PoC representa uma federação fictícia voltada à avaliação do roteamento e da expansão progressiva.
+
+\subsection{Escopo da Solução}
+
+O escopo inclui nascimento, casamento e óbito sintéticos; nós simulados com interfaces de consulta; cadastro de cobertura; regras configuráveis; modelo de priorização; orquestrador; logs de auditoria; gerador de dados; e rotina de avaliação. A arquitetura representa o comportamento necessário para testar roteamento, sem pressupor a topologia de uma infraestrutura efetivamente em produção.
+
+Ficam fora do escopo desta PoC a integração com serventias verdadeiras, nomes ou documentos de pessoas reais, validação legal de registros, uso operacional com cidadãos, treinamento federado e acesso irrestrito a nós.
+
+\subsubsection{Modelo de dados e interfaces}
+
+O serviço de cada nó disponibilizará uma operação de consulta que recebe os campos mínimos definidos pela rota e retorna um estado encontrado, candidatos, sem\_resultado, indisponivel ou erro, além de identificadores sintéticos dos candidatos permitidos. O orquestrador receberá a consulta, consultará o cadastro de cobertura, formará a lista ordenada, executará rodadas e devolverá os resultados e a condição de término. O formato e exemplos constam no Apêndice A.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.73\textwidth}}
+\caption{Entidades mínimas da simulação.}\\
+\toprule
+\textbf{Entidade} & \textbf{Campos e finalidade} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Entidade} & \textbf{Campos e finalidade} \\ \midrule
+\endhead
+Nó & Identificador opaco, regiões atendidas, tipos de ato, intervalo temporal, capacidade simulada, estado e latência simulada. \\[4pt]
+Registro & Identificador sintético, tipo de ato, localidade, ano, atributos fictícios de comparação e nó responsável; duplicações controladas serão identificáveis na verdade de referência. \\[4pt]
+Consulta & Identificador, tipo de ato, pistas opcionais de região e época, token sintético opcional, cenário e orçamento da política. \\[4pt]
+Rota & Versão, critérios de elegibilidade, tamanho da rodada, limite máximo de nós, prazo e regra de expansão. \\[4pt]
+Evento de auditoria & Identificadores de consulta e nó, posição na rota, decisão, motivo codificado, versão do modelo/rota, duração e resultado; sem registrar campos fictícios desnecessários da consulta. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\subsection{Requisitos Funcionais}
+
+\begin{description}
+
+\item[RF1.] 
+
+Gerar federações e consultas reproduzíveis a partir de uma semente.
+
+\item[RF2.] 
+
+Restringir os candidatos a $E(q)$ antes da ordenação por regras ou IA.
+
+\item[RF3.] 
+
+Permitir alternar exaustiva, regras e IA com idênticas consultas.
+
+\item[RF4.] 
+
+Expandir em rodadas apenas quando o resultado ainda for insuficiente, até o limite de nós ou o prazo; sinalizar término sem localização.
+
+\item[RF5.] 
+
+Armazenar a versão da configuração e a justificativa de cada consulta, expansão, falha e interrupção.
+
+\item[RF6.] 
+
+Exportar resultados por consulta para comparação pareada e agregada.
+
+\end{description}
+
+\subsection{Requisitos Não-Funcionais}
+
+\begin{itemize}
+
+\item 
+
+Reprodutibilidade: fixar sementes, versão dos dados, parâmetros de geração, partições e dependências.
+
+\item 
+
+Segurança: autenticação de teste, autorização do conjunto elegível, limites por requisição, validação de entrada e isolamento local.
+
+\item 
+
+Auditabilidade: registrar razões legíveis e versões, sem permitir que a configuração de rota amplie o orçamento silenciosamente.
+
+\item 
+
+Falhas: aplicar timeout por nó e global, preservar a contagem de tentativas e continuar apenas dentro da política.
+
+\item 
+
+Desempenho: medir custo e latência; valores de serviço operacional não serão inferidos da simulação.
+
+\end{itemize}
+
+\section{Ameaças, Riscos e Controles}
+\label{sec:threat-model}
+
+O ator de risco é um cliente que tenta consultar repetidamente a federação, um nó que fornece metadados ou resultados incorretos, ou um operador que altera indevidamente a política de roteamento. Embora todos os registros sejam artificiais, esses cenários ajudam a localizar fragilidades de desenho.
+
+\subsection{Principais Ameaças Identificadas}
+
+\begin{itemize}
+\item Consultas repetidas para enumeração de registros.
+\item Metadados de cobertura incorretos ou manipulados.
+\item Alteração indevida de políticas e limites de roteamento.
+\item Respostas falsas, erros e indisponibilidade de nós.
+\end{itemize}
+
+\subsection{Riscos Associados ao Projeto}
+
+\begin{enumerate}
+\item Elevação do custo e da exposição de campos da consulta.
+\item Perda de localização e resultados inconclusivos devido à priorização ou às falhas.
+\item Cobertura desigual entre regiões e viés de avaliação decorrente dos dados sintéticos.
+\item Vazamento da verdade de referência para atributos do modelo, comprometendo a validade experimental.
+\end{enumerate}
+
+\subsection{Controles e Medidas de Mitigação}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+\caption{Riscos previstos e controles da PoC.}\\
+\toprule
+\textbf{Risco} & \textbf{Controle e teste planejados} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Risco} & \textbf{Controle e teste planejados} \\ \midrule
+\endhead
+Enumeração por consultas repetidas & Autenticar chamadas no ambiente simulado, limitar taxa por cliente e número de nós por consulta; simular uma sequência de buscas para observar tentativas bloqueadas. \\[4pt]
+Ampliação indevida de rota & Validar esquema e limites de configuração, versionar cada mudança e registrar qual versão autorizou cada contato. \\[4pt]
+Metadados incorretos ou manipulados & Tratar cadastro como evidência incerta, simular período/região falsos e medir queda de localização; não usar probabilidades como autorização para acessar outros nós. \\[4pt]
+Resposta falsa ou nó indisponível & Validar contrato de resposta, contar timeouts e erros, continuar a busca dentro do orçamento e distinguir ``não encontrado de ``inconclusivo. \\[4pt]
+Cobertura desigual por região & Reportar localização por estrato e investigar se o modelo privilegia regiões com mais exemplos; comparar regras e IA com o mesmo teto de consultas. \\[4pt]
+Vazamento em logs e treino & Usar somente valores fictícios, guardar motivos e identificadores técnicos mínimos e impedir que a verdade de referência entre como atributo de predição. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\section{Metodologia de Desenvolvimento da PoC}
+\label{sec:metodologia}
+
+Esta entrega descreve a metodologia planejada. A implementação e os experimentos ainda deverão produzir evidências verificáveis; os exemplos de contrato não representam execução do sistema.
+
+\subsection{Fases de Implementação}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.81\textwidth}}
+\caption{Plano de oito semanas, preservando as etapas da proposta inicial.}\\
+\toprule
+\textbf{Semana} & \textbf{Atividade e artefato verificável} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Semana} & \textbf{Atividade e artefato verificável} \\ \midrule
+\endhead
+1 & Fechar escopo, contratos, métricas, ameaças e parâmetros do piloto. \\[4pt]
+2 & Gerar federação e registros sintéticos; documentar sementes e verdade. \\[4pt]
+3 & Implementar banco, cadastro e APIs de nós com falhas configuráveis. \\[4pt]
+4 & Implementar orquestrador, rota por regras e busca exaustiva; validar métricas. \\[4pt]
+5 & Treinar priorizador, evitar vazamento e avaliar calibração na validação. \\[4pt]
+6 & Implementar rodadas, orçamentos, prazos e eventos de auditoria. \\[4pt]
+7 & Executar experimentos pareados, estratos e cenários de ameaça/falha. \\[4pt]
+8 & Analisar resultados, redigir relatório final e preparar demonstração. \\[4pt]
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Pipelines / Módulos Desenvolvidos}
+
+Os módulos abaixo compõem a arquitetura proposta; sua implementação não está comprovada pelo material disponível.
+
+\begin{itemize}
+\item Gerador sintético: produzir federação, registros, consultas e tabela isolada de verdade de referência.
+\item Cadastro e política: definir cobertura, elegibilidade, orçamento, prazos e versões.
+\item Priorizador: ordenar os mesmos nós elegíveis por regras, IA ou sorteio.
+\item APIs dos nós: responder consultas e simular atrasos, falhas e candidatos.
+\item Orquestrador: executar lotes, avaliar suficiência e registrar a condição de término.
+\item Auditoria e avaliação: exportar eventos e calcular métricas pareadas.
+\end{itemize}
+
+\subsubsection{Dados sintéticos e verdade de referência}
+
+Como configuração inicial, planeja-se gerar 30 nós, distribuídos por seis regiões fictícias, aproximadamente 18 mil registros dos três atos e 3 mil consultas. Os números poderão ser ajustados após um piloto técnico e serão documentados antes da medição final. A geração controlará assimetria entre regiões, intervalos de cobertura, duplicatas e consultas sem registro. Cada registro terá seu nó gerador armazenado em uma tabela de verdade que não será entregue ao priorizador durante a execução.
+
+As consultas cobrirão: (i) pistas completas; (ii) ausência de região ou ano; (iii) pistas ambíguas; (iv) região pouco representada; (v) nós indisponíveis ou lentos; (vi) metadados incorretos; e (vii) ausência de registro alcançável. A proporção de cada categoria e as sementes de geração serão fixadas em um manifesto. Para evitar que versões da mesma consulta apareçam em treino e teste, a separação será agrupada pelo identificador do registro alvo e estratificada por tipo e cenário. Divisão inicial: 60\% treino, 20\% validação, 20\% teste. Casos sem alvo integrarão estratos próprios.
+
+\subsubsection{Estratégias comparadas}
+
+\begin{enumerate}
+
+\item 
+
+Exaustiva: consulta todos os nós elegíveis, fornece o conjunto de referência e registra custo e tempo. Sob nós indisponíveis, a referência é o que pode ser encontrado nas mesmas condições de falha.
+
+\item 
+
+Regras: ordena por correspondência de tipo de ato, região e período; empates usam critério fixo. Usa o mesmo teto e as mesmas rodadas da estratégia de IA.
+
+\item 
+
+IA: classificador estima $p(y_{q,n}=1\mid x_{q,n})$, em que $y_{q,n}=1$ indica que o nó $n$ contém pelo menos um registro relevante para $q$. Ordena por pontuação decrescente e obedece aos mesmos limites.
+
+\item 
+
+Aleatória sob orçamento: controle simples para verificar se o ganho decorre da informação de cobertura, e não apenas de consultar menos nós.
+
+\end{enumerate}
+
+Os atributos $x_{q,n}$ serão calculados antes do contato com $n$: compatibilidade de ato, distância ou coincidência de região, sobreposição do ano informado com o intervalo de cobertura, presença/ausência de pistas e estatísticas agregadas de cobertura disponíveis no cadastro. O rótulo, a resposta real do nó, o identificador do registro alvo e qualquer campo produzido depois do contato não poderão ser usados como entrada. O ajuste da regressão logística ocorrerá apenas no treino; hiperparâmetros, calibração e orçamento serão escolhidos pela validação e congelados para o teste. A interpretação de coeficientes considerará o pré-processamento e o sentido de cada atributo.
+
+\subsubsection{Orquestração da busca}
+
+O cadastro e a política formam o conjunto de nós elegíveis. Cada estratégia produz uma ordenação sobre esse mesmo conjunto. A primeira rodada consulta até $b$ nós; uma resposta inequivocamente compatível com a chave sintética pode encerrar a busca. Respostas ambíguas, parciais, vazias ou falhas provocam uma nova rodada, enquanto houver orçamento e prazo. O critério de suficiência será determinístico e idêntico para regras e IA; o modelo não decide se o conteúdo de um ato é verdadeiro.
+
+\begin{lstlisting}[caption={Esboço da política de busca progressiva.}]
+elegiveis = autorizar_e_filtrar(consulta, politica)
+ordenados = priorizar(elegiveis, consulta, estrategia)
+para cada rodada em lotes(ordenados, tamanho=b):
+    se tentativas >= K ou prazo_global_esgotado: interromper
+    consultar proximo lote dentro do limite restante
+    registrar no, motivo, versoes, duracao e resposta
+    se resposta suficiente segundo regra deterministica: encerrar
+retornar encontrado, ambiguo ou inconclusivo, com trilha de auditoria
+\end{lstlisting}
+
+Na configuração inicial, serão avaliados limites $K=\lceil0{,}25N_q\rceil$, $\lceil0{,}50N_q\rceil$ e $\lceil0{,}75N_q\rceil$, além da busca exaustiva. O tamanho inicial de rodada será $b=3$, sujeito a ajuste apenas na validação. Todas as estratégias usarão o mesmo limite de concorrência (inicialmente quatro chamadas) e a mesma distribuição de atraso. Se um caso continuar ambíguo ao atingir $K$, a resposta será inconclusiva e poderá recomendar análise humana; a política não autoriza varredura ilimitada.
+
+\subsection{Ferramentas e Tecnologias Utilizadas}
+
+As tecnologias selecionadas para a implementação planejada são:
+
+\begin{itemize}
+
+\item 
+
+Python/FastAPI: serviços de consulta dos nós e API do orquestrador, com validação dos contratos \cite{ref6}.
+
+\item 
+
+PostgreSQL: registros artificiais, cadastro de nós e eventos; tabelas separadas impedirão que o modelo leia a verdade de referência.
+
+\item 
+
+YAML ou JSON: rotas declarativas validadas e versionadas.
+
+\item 
+
+pandas, NumPy e scikit-learn: geração, análise e modelo tabular; gráficos e relatórios derivados dos resultados exportados.
+
+\item 
+
+Docker (se necessário): inicialização reproduzível do banco e dos serviços, com configuração local sem acesso a dados reais.
+
+\end{itemize}
+
+\subsection{Critérios de Aceitação da PoC}
+
+Ao final da PoC, serão entregues o código e a configuração versionados, um gerador sintético reproduzível, APIs simuladas, a implementação das quatro estratégias, exportações de experimentos, gráficos/tabelas, trilhas de auditoria e um relatório com resultados, falhas e limitações. A aceitação da PoC requer que: (i) os experimentos possam ser repetidos com as sementes documentadas; (ii) nenhum fluxo ultrapasse orçamento e conjunto elegível; (iii) todas as estratégias recebam as mesmas consultas; (iv) a taxa de localização e o custo sejam relatados por cenário; e (v) o relatório distinga dados medidos de hipóteses. A meta quantitativa da Seção~\ref{sec:objetivos} serve para avaliar o desempenho, não para descartar uma implementação correta que apresente resultado negativo.
+
+\section{Avaliação Experimental}
+\label{sec:avaliacao}
+
+Os experimentos ainda serão executados. O mesmo conjunto de consultas, as mesmas falhas sorteadas e as mesmas sementes serão reutilizados para cada estratégia em uma rodada de comparação. Resultados por consulta permitirão comparações pareadas. A análise apresentará médias e percentis, curvas por orçamento e intervalos de confiança por reamostragem de consultas agrupadas por alvo. Serão feitas ao menos três sementes independentes de geração.
+
+As subseções a seguir descrevem experimentos previstos. Não há resultados numéricos nem evidências de execução a relatar nesta versão.
+
+\subsection{Experimento 1 --- Pistas completas e cobertura correta}
+
+Usar consultas com pistas completas e cadastro correto. Comparar exaustiva, regras, IA e aleatória nos três orçamentos definidos.
+
+\begin{itemize}
+\item Localização relativa e cobertura de registros.
+\item Nós contatados, consultas evitadas e latência.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 2 --- Pistas incompletas ou ambíguas}
+
+Omitir região ou ano e incluir pistas ambíguas, mantendo a mesma consulta para todas as estratégias.
+
+\begin{itemize}
+\item Frequência de expansão e resultados inconclusivos.
+\item Perda de cobertura por tipo de ato.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 3 --- Falhas e cobertura desigual}
+
+Introduzir nós lentos ou indisponíveis e regiões com baixa cobertura. Reutilizar as mesmas falhas sorteadas nas comparações.
+
+\begin{itemize}
+\item Percentil 95 de latência e localização relativa.
+\item Distribuição das falhas e localização por região.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 4 --- Metadados incorretos}
+
+Simular incorreções de região e período no cadastro de cobertura.
+
+\begin{itemize}
+\item Degradação da ordenação e consulta de nós inesperados.
+\item Utilidade das justificativas registradas.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 5 --- Consultas abusivas}
+
+Simular uma sequência de buscas repetidas contra o ambiente local.
+
+\begin{itemize}
+\item Tentativas bloqueadas pelos limites por cliente.
+\item Respeito ao orçamento e integridade dos eventos de auditoria.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Critério de comparação entre estratégias}
+
+O modelo será considerado útil frente às regras somente se entregar uma melhora de localização ao mesmo custo, ou o mesmo nível de localização com menos nós, com incerteza e variações por estrato explicitadas. A busca exaustiva é referência de cobertura, mas pode consultar muitos nós; a aleatória mede um piso simples. Se o conjunto sintético favorecer em excesso os atributos usados na geração, a análise deverá apontar esse viés em vez de atribuir o ganho à generalização do modelo.
+
+\section{Discussão}
+\label{sec:discussao}
+
+A discussão permanece prospectiva, pois os experimentos ainda não foram executados.
+
+\subsection{Alcance dos Objetivos}
+
+O material estabelece escopo, contratos, estratégias e um protocolo de avaliação. O atendimento às metas quantitativas ainda não pode ser determinado. Um resultado negativo deverá ser reportado, sem selecionar o orçamento com base no conjunto de teste.
+
+\subsection{Limitações Identificadas}
+
+\subsubsection{Limitações Técnicas}
+
+As principais limitações antecipadas são a distribuição gerada dos dados, o cadastro de cobertura simplificado, atrasos artificiais, ausência de integração real, dependência da regra sintética de correspondência e o pequeno número de tipos de ato.
+
+\subsubsection{Limitações de Segurança}
+
+Resultados não fundamentam afirmações sobre capacidade jurídica, segurança em produção ou cumprimento integral da LGPD. Antes de qualquer avaliação em infraestrutura real, seriam necessários acordo institucional, avaliação de riscos, definição de papéis, contratos de dados, controles operacionais e testes autorizados.
+
+\subsection{Comparação com o Estado da Arte}
+
+A proposta se apoia em seleção de fontes para recuperação distribuída \cite{ref1,ref2}. A avaliação interna comparará regras, IA e controle aleatório; ainda não há resultados que permitam afirmar superioridade frente aos trabalhos citados.
+
+\subsection{Trade-offs Segurança vs. Usabilidade}
+
+Ao final, serão discutidos os casos em que a expansão recuperou registros inicialmente perdidos, o custo adicional dessas expansões e os casos que continuaram inconclusivos por causa do orçamento. A análise também comparará a economia de consultas com possíveis aumentos de latência: uma varredura exaustiva paralela pode terminar rapidamente, apesar de contactar mais fontes. Por isso, custo e tempo serão mostrados separadamente.
+
+Orçamento e prazos limitam exposição e consumo de recursos, mas podem deixar consultas inconclusivas. Os motivos de término deverão permitir que o usuário compreenda essa limitação.
+
+\subsection{Implicações Práticas}
+
+\subsubsection{Para Usuários e Stakeholders}
+
+A PoC deverá tornar visíveis os nós contatados e o motivo de encerramento. Resultados inconclusivos poderão demandar análise humana e não significarão inexistência do registro.
+
+\subsubsection{Para Políticas Públicas}
+
+A simulação não sustenta recomendações de adoção operacional. Qualquer aplicação institucional dependerá de autorização, governança, avaliação de riscos e validação com especialistas do domínio.
+
+\section{Conclusões e Próximos Passos}
+\label{sec:conclusoes}
+
+A proposta estabelece um caminho verificável para testar a REF-05: começar pela consulta exaustiva em dados sintéticos, acrescentar uma rota por regras, treinar um modelo simples para priorização e medir a busca progressiva sob limites idênticos. A combinação de cobertura, custo, latência e exposição deverá indicar em quais cenários essa priorização é vantajosa e onde a expansão falha. Nenhuma conclusão empírica é antecipada neste plano.
+
+\subsection{Síntese das Evidências}
+
+\begin{itemize}
+\item Foi documentada uma proposta de arquitetura e contratos para a simulação.
+\item Foram especificadas estratégias e métricas de comparação.
+\item Foram planejados cenários de falha e controles de segurança.
+\item Não foram apresentados resultados experimentais ou evidências de implementação executada.
+\end{itemize}
+
+\subsection{Contribuições}
+
+\begin{enumerate}
+\item Especificação de uma PoC reproduzível para estudar a REF-05.
+\item Plano de comparação sob condições e limites comuns.
+\item Mapeamento de riscos, controles e limites de interpretação.
+\end{enumerate}
+
+\subsection{Trabalhos Futuros}
+
+Os horizontes abaixo organizam possibilidades de evolução conforme o template; não representam compromissos de execução. O plano imediato de oito semanas consta na metodologia.
+
+\subsubsection{Curto Prazo (3--6 meses)}
+
+\begin{itemize}
+\item Implementar e validar os componentes e contratos planejados.
+\item Executar os experimentos e documentar resultados, falhas e parâmetros congelados.
+\end{itemize}
+
+\subsubsection{Médio Prazo (6--12 meses)}
+
+\begin{itemize}
+\item Avaliar metadados de cobertura mais realistas.
+\item Investigar distribuições que mudam ao longo do tempo e revisar os limites da priorização.
+\end{itemize}
+
+\subsubsection{Longo Prazo (1--2 anos)}
+
+\begin{itemize}
+\item Considerar validação controlada com especialistas do domínio.
+\item Avaliar eventual estudo institucional com dados ou serviços reais somente após autorização e desenho de governança próprio.
+\end{itemize}
+
+\subsection{Recomendações}
+
+Manter a verdade de referência isolada do modelo, congelar configurações antes do teste e distinguir resultados medidos de hipóteses. Relatar limitações da distribuição sintética e preservar limites de acesso e orçamento em todas as estratégias.
+
+\section{Checklist de Conformidade (LGPD / Ética / Segurança)}
+\label{sec:checklist}
+
+Este checklist registra atendimento \textbf{previsto}, ainda não validado por execução, e lacunas para produção. Não constitui certificação de conformidade. Os artigos mencionados são da LGPD \cite{ref3}.
+
+\subsection{Lei Geral de Proteção de Dados (LGPD)}
+
+\begin{itemize}
+\item \textbf{Minimização de dados (Art. 6º, III)} \\ Atendimento: Somente registros fictícios e campos mínimos por chamada. \\ Lacuna: Definir dados estritamente necessários por caso de uso real.
+\item \textbf{Finalidade específica (Art. 6º, I)} \\ Atendimento: Finalidade experimental delimitada à avaliação do roteamento. \\ Lacuna: Definir base legal e finalidade de eventual tratamento real.
+\item \textbf{Transparência (Art. 6º, VI)} \\ Atendimento: Versionamento das políticas e justificativa dos contatos. \\ Lacuna: Definir comunicação ao titular e responsabilidades entre agentes.
+\item \textbf{Segurança (Art. 46)} \\ Atendimento: Autenticação de teste, limites e logs mínimos. \\ Lacuna: Implantar e validar controles institucionais e resposta a incidentes.
+\item \textbf{Não discriminação (Art. 6º, IX)} \\ Atendimento: Localização medida por região e tipo de ato. \\ Lacuna: Avaliar impacto social e vieses em dados reais.
+\end{itemize}
+
+\subsection{Segurança da Informação}
+
+\begin{itemize}
+\item \textbf{Acesso e Controle} \\ Atendimento: Elegibilidade aplicada antes da ordenação e autenticação de teste. \\ Lacuna: Validar controle institucional de acesso.
+\item \textbf{Integridade e Reprodutibilidade} \\ Atendimento: Sementes, manifesto e versões de dados, rotas e modelo. \\ Lacuna: Concluir implementação e governança de mudanças.
+\item \textbf{Proteções Técnicas} \\ Atendimento: Validação de entrada, timeouts, orçamento e isolamento local. \\ Lacuna: Validar criptografia, operação, monitoramento e auditoria independente.
+\end{itemize}
+
+\subsection{Ética e IA Responsável}
+
+\begin{itemize}
+\item \textbf{Transparência Experimental} \\ Atendimento: Separação explícita entre planejamento e resultados. \\ Lacuna: Executar e publicar métricas e limitações.
+\item \textbf{Responsabilidade} \\ Atendimento: IA restrita à ordem das fontes; aceitação separada da pontuação. \\ Lacuna: Definir responsáveis e revisão humana para casos reais inconclusivos.
+\item \textbf{Impacto Social} \\ Atendimento: Avaliação por estratos e uso exclusivo de dados fictícios. \\ Lacuna: Estudar efeitos sobre pessoas e instituições antes de aplicação real.
+\end{itemize}
+
+\subsection{Ações Necessárias para Maturidade em Produção}
+
+\begin{itemize}
+\item Obter acordo institucional e autorizações para testes.
+\item Definir finalidade, base legal, papéis e contratos de dados.
+\item Implantar controles de acesso, criptografia, retenção e resposta a incidentes.
+\item Realizar avaliação de riscos, testes autorizados e validação independente.
+\end{itemize}
+
+\printbibliography
+
+\appendix
+
+\section{Detalhes de Implementação}
+\label{app:implementacao}
+
+A arquitetura prevista conecta gerador sintético, banco, cadastro, APIs dos nós, priorizador, orquestrador e avaliação. Os contratos abaixo são ilustrativos; o material de origem não fornece repositório executável.
+
+\subsection{Estrutura de Diretórios}
+
+A estrutura física de diretórios ainda não foi documentada. Sua definição deverá acompanhar a implementação dos módulos previstos.
+
+\subsection{Comandos para Reprodução}
+
+\subsubsection{Instalação de Dependências}
+
+Os comandos e versões exatas serão registrados após a preparação do ambiente.
+
+\subsubsection{Execução do Experimento Principal}
+
+O comando de execução, as sementes e o manifesto deverão acompanhar os artefatos de implementação. Ainda não há comando validado disponível nesta entrega.
+
+\subsection{Contratos e Configuração}
+
+Os exemplos são ilustrativos e mostram a separação entre dados de consulta, política e resultado. Os identificadores não correspondem a pessoas reais.
+
+\begin{lstlisting}[caption={Exemplo de entrada sintética do orquestrador.}]
+{
+    "consulta_id": "Q-0081",
+    "tipo_ato": "nascimento",
+    "regiao": "R2",
+    "ano": 2008,
+    "token_sintetico": "T-81"
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Exemplo de parâmetros de rota; valores iniciais para o piloto.}]
+versao: "ref05-piloto-1"
+tipos: [nascimento, casamento, obito]
+max_fracao_nos: 0.50
+tamanho_rodada: 3
+concorrencia_maxima: 4
+prazo_global_ms: 5000
+timeout_no_ms: 800
+registrar_motivos: true
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Exemplo de retorno sintético; não é resultado experimental.}]
+{
+    "consulta_id": "Q-0081",
+    "estado": "encontrado",
+    "registros_sinteticos": ["REC-132"],
+    "nos_contatados": ["N-03", "N-11", "N-17"],
+    "motivo_termino": "correspondencia_suficiente",
+    "versao_rota": "ref05-piloto-1",
+    "versao_modelo": "logreg-piloto-1"
+}
+\end{lstlisting}
+
+
+
+\section{Exemplos Adicionais de Resultados}
+\label{app:exemplos}
+
+Não há resultados experimentais adicionais disponíveis. O exemplo de retorno do apêndice anterior demonstra somente o formato de resposta e não constitui evidência de execução.
+
+\section{Código-fonte}
+\label{app:codigo}
+
+O endereço do repositório não foi informado no material de origem. O código e as configurações versionadas integram os entregáveis previstos.
+
+\end{document}
+documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{times}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    citecolor=blue,
+    pdftitle={Relatório de PoC - INE5448},
+    pdfpagemode=FullScreen,
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    commentstyle=\color{gray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+        {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+        {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+        {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+        {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+        {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+        {ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+
+\lstdefinelanguage{yaml}{
+  keywords={true,false,null,y,n},
+  keywordstyle=\color{blue}\bfseries,
+  basicstyle=\ttfamily\small,
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  moredelim=[l][\color{orange}]{\&},
+  moredelim=[l][\color{magenta}]{*},
+  moredelim=**[il][\color{green}]{:},
+  morestring=[b]',
+  morestring=[b]",
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+    {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+
+
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\addbibresource{referencias_ref05.bib}
+
+\title{\textbf{Busca Federada Inteligente por Tipo de Ato}}
+\author{Pedro Alfeu Wolff Lemos \and Gabriel Holstein Meireles}
+
+\date{\small 25 de setembro de 2026}
+
+\usepackage{array,longtable,xurl}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\lstlistingname}{Listagem}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento especifica uma prova de conceito (PoC) para a busca federada de registros sintéticos de nascimento, casamento e óbito em serventias simuladas. O problema investigado é selecionar quais nós consultar e em que ordem, considerando tipo de ato, região e período de cobertura, sem reduzir de forma relevante a capacidade de localizar registros. Primeiro, será construída uma federação fictícia com a posição verdadeira de cada registro conhecida. Uma busca exaustiva em todos os nós elegíveis estabelecerá a referência de cobertura, uma regra determinística e um modelo probabilístico interpretável servirão de alternativas de priorização. A estratégia proposta realizará consultas progressivas, expandirá a busca quando a evidência for insuficiente e respeitará um orçamento máximo definido por política. A avaliação terá cenários de informação completa, parcial e ambígua, além de nós indisponíveis, cobertura desigual e metadados incorretos. Serão medidos localização, quantidade de nós consultados, latência, necessidade de expansão e exposição de dados. O sistema registrará a versão da rota e os motivos de cada decisão. O modelo de IA alterará somente a ordem dos nós, sem determinar a validade de um ato. Os resultados permanecem em aberto: os critérios, controles e experimentos aqui descritos permitirão verificar se há uma redução de custo compatível com a manutenção da cobertura no ambiente simulado.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} busca federada, seleção de fontes, registro civil, aprendizado de máquina, segurança, privacidade.
+
+
+\tableofcontents
+
+\newpage
+
+\section{Introdução}
+\label{sec:introducao}
+
+A REF-05 será estudada como um problema de seleção de fontes. Há precedentes de seleção de coleções em recuperação distribuída de informação \cite{ref1,ref2}; sua aplicação a uma federação fictícia de serventias exige, neste projeto, regras próprias de cobertura, auditoria e limite de acesso. A hipótese de trabalho é que uma ordenação informada por metadados, seguida por expansão progressiva, consiga reduzir consultas sem perda substancial de localização nos cenários definidos.
+
+O trabalho é uma proposta de implementação e experimento. Quantidades, limiares e tecnologias indicados adiante são parâmetros iniciais de projeto, que serão congelados antes da avaliação final; não constituem resultados já observados.
+
+\subsection{Motivação}
+
+Em um sistema de Registro Eletrônico Federado (REF), as informações necessárias para responder a uma consulta podem estar distribuídas por serventias. O tipo de ato, a localidade e a época aproximada oferecem pistas para escolher onde procurar; entretanto, tais pistas podem ser incompletas ou estar erradas. Consultar todos os nós tende a elevar o número de requisições, a carga da federação e a quantidade de fontes que recebem dados da consulta. Consultar somente um pequeno conjunto de nós pode deixar de localizar registros.
+
+\subsection{Objetivos}
+
+O objetivo geral é reduzir o número de nós consultados sem comprometer de forma significativa a localização dos registros que a busca exaustiva consegue encontrar. Para isso, o projeto deverá:
+
+\begin{enumerate}
+
+\item 
+
+modelar uma federação fictícia e gerar registros e consultas sintéticos com verdade de referência conhecida;
+
+\item 
+
+implementar a consulta exaustiva, uma ordenação por regras e uma ordenação por modelo probabilístico;
+
+\item 
+
+implementar expansão progressiva com orçamento, prazo e motivos registrados para cada contato com um nó;
+
+\item 
+
+comparar localização, custo, latência e exposição em cenários normais, difíceis e adversariais;
+
+\item 
+
+documentar limites de generalização e medidas de segurança e privacidade necessárias antes de qualquer uso real.
+
+\end{enumerate}
+
+\begin{description}
+
+\item[P1.] 
+
+Qual redução de nós consultados é possível, em comparação à busca exaustiva, para uma mesma taxa de localização?
+
+\item[P2.] 
+
+Uma priorização probabilística supera uma rota determinística que usa os mesmos metadados e o mesmo orçamento?
+
+\item[P3.] 
+
+Como consultas incompletas, falhas de nós, cobertura desigual e metadados adversariais afetam cobertura, latência e exposição?
+
+\end{description}
+
+\subsection{Descrição do Problema}
+
+O problema técnico consiste em selecionar fontes antes de conhecer suas respostas. Região, período e tipo de ato oferecem pistas, mas a ausência de atributos, a ambiguidade, a cobertura desigual, as falhas e os metadados incorretos tornam essa seleção incerta. Consultar poucos nós pode perder registros; consultar todos amplia custo e exposição. A priorização deve operar somente sobre nós autorizados e respeitar um orçamento explícito.
+
+\section{Fundamentação Teórica e Estado da Arte}
+\label{sec:fundamentacao}
+
+Uma busca federada encaminha a consulta a múltiplas fontes e reúne suas respostas. A seleção de fontes tenta estimar, antes de consultar o conteúdo, quais fontes têm maior chance de oferecer uma resposta útil \cite{ref1,ref2}. Na REF-05, a fonte é um nó fictício; a evidência disponível antes da consulta inclui metadados de cobertura por ato, região e tempo. Não se pressupõe a existência de um índice global com os registros de todas as serventias.
+
+\subsection{Técnicas Relevantes para o Problema}
+
+A seleção de coleções em recuperação distribuída de informação fundamenta a comparação entre busca exaustiva e priorização de fontes \cite{ref1,ref2}. Na PoC, essa ideia será aplicada a nós sintéticos com cadastro de cobertura.
+
+\subsubsection{Abordagens Clássicas}
+
+Regras podem priorizar nós cuja área e período coincidam com a consulta. São transparentes e constituem uma comparação necessária com a IA. A dificuldade está em casos ambíguos, metadados desatualizados e concentração de registros em certas regiões.
+
+\subsubsection{Abordagens Baseadas em ML/DL}
+
+Um classificador tabular pode estimar a probabilidade de um nó conter um registro pertinente, com base somente em informações disponíveis antes de consultá-lo. Uma regressão logística regularizada é o primeiro modelo proposto, pela simplicidade e possibilidade de explicar a contribuição dos atributos. Se a qualidade das probabilidades for relevante para limiares, sua calibração será avaliada no conjunto de validação \cite{ref4,ref5}.
+
+O projeto utiliza aprendizado de máquina tabular; não prevê redes profundas. Os dados serão sintéticos e o modelo inicial será implementado com scikit-learn.
+
+\subsection{Explicabilidade em Modelos de IA}
+
+Para cada consulta, serão armazenados os atributos usados, a pontuação e a versão da rota. A explicação poderá informar, por exemplo, que houve compatibilidade de ato e de período, mas não de região. A pontuação ordena fontes; a aceitação de uma resposta dependerá de uma regra separada de correspondência entre consulta e registro sintético. O projeto não atribui validade jurídica a atos nem automatiza decisões sobre pessoas.
+
+\subsection{Segurança e Privacidade em Sistemas de IA}
+
+O ator de risco é um cliente que tenta consultar repetidamente a federação, um nó que fornece metadados ou resultados incorretos, ou um operador que altera indevidamente a política de roteamento. Embora todos os registros sejam artificiais, esses cenários ajudam a localizar fragilidades de desenho.
+
+\subsubsection{Ataques Adversariais}
+
+As ameaças consideradas incluem enumeração por consultas repetidas, manipulação de metadados e alteração indevida da rota. Os controles previstos são autenticação de teste, limites de taxa e orçamento, validação dos contratos e versionamento da política. Os cenários adversariais serão simulados localmente.
+
+\subsubsection{Conformidade com a LGPD}
+
+Com dados pessoais reais, teriam de ser examinadas a finalidade, a necessidade, a transparência, a não discriminação e as medidas de segurança previstas nos arts. 6º e 46 da LGPD \cite{ref3}. Neste estudo, tais princípios orientam o desenho; a tabela de conformidade na Seção~\ref{sec:checklist} não afirma certificação jurídica ou conformidade de uma implantação real.
+
+\subsection{Gaps e Oportunidades}
+
+A contribuição pretendida é um protocolo reproduzível para estudar, no cenário REF-05, o compromisso entre cobertura, consultas e exposição, com limites explícitos de expansão. A PoC não demonstrará desempenho ou conformidade de uma federação real apenas por apresentar bons resultados em dados gerados artificialmente.
+
+\begin{enumerate}
+\item Avaliar a seleção de fontes em uma federação sintética com cobertura desigual e pistas incompletas.
+\item Medir conjuntamente localização, custo, latência e exposição sob limites explícitos de expansão.
+\item Examinar decisões e falhas com trilhas de auditoria e comparações reproduzíveis.
+\end{enumerate}
+
+Esses pontos delimitam oportunidades de investigação da PoC, sem afirmar que sejam lacunas inéditas em toda a literatura.
+
+\section{Objetivos e Métricas de Sucesso}
+\label{sec:objetivos}
+
+A avaliação verificará o compromisso entre localização e custo de consulta, mantendo iguais as condições de comparação.
+
+\subsection{Objetivos do Estudo}
+
+\begin{itemize}
+\item Localizar ao menos 95\% das consultas localizáveis pela referência, como meta inicial a confirmar antes do teste.
+\item Reduzir em ao menos 30\% o número médio de nós contatados, mantendo a meta de localização.
+\item Comparar regras, IA e ordenação aleatória sob o mesmo orçamento e relatar diferenças por tipo de ato, região e cenário.
+\end{itemize}
+
+\subsection{Métricas de Sucesso}
+
+Considere $Q$ o conjunto de consultas de teste; $E(q)$, os nós elegíveis pela política de acesso; $N_q=|E(q)|$; $V(q)$, os nós efetivamente contatados (inclusive tentativas que terminam em erro); e $B(q)$, os registros relevantes encontrados pela busca exaustiva sob as mesmas condições de disponibilidade. Um registro localizado pela estratégia $s$ pertence ao conjunto $R_s(q)$. Se $B(q)=\varnothing$, o caso será analisado separadamente como ``sem registro alcançável'', para evitar divisão por zero e confundir ausência com falha da priorização.
+
+Serão traçadas curvas de localização versus orçamento de consultas, além de desagregações por tipo de ato, região e cenário. Uma meta inicial e testável, sujeita a confirmação antes dos testes, é localizar ao menos 95\% das consultas localizáveis pela referência enquanto reduz em ao menos 30\% o número médio de nós contatados. Se a meta não for atingida, o resultado negativo será reportado. Não será escolhido um orçamento após olhar o conjunto de teste.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+\caption{Métricas planejadas e interpretação.}\\
+\toprule
+\textbf{Métrica} & \textbf{Definição e finalidade} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Métrica} & \textbf{Definição e finalidade} \\ \midrule
+\endhead
+Localização relativa & Fração das consultas com $B(q)\neq\varnothing$ em que $R_s(q)\cap B(q)\neq\varnothing$. Mede o sucesso frente ao que era alcançável na busca exaustiva. \\[4pt]
+Cobertura dos registros & Média de $|R_s(q)\cap B(q)|/|B(q)|$ para consultas com $B(q)\neq\varnothing$; identifica perdas quando há mais de um registro pertinente. \\[4pt]
+Nós por consulta & Média e percentis de $|V(q)|$; mede o custo de fan-out, incluindo chamadas que falharam. \\[4pt]
+Consultas evitadas & Média de $1-|V(q)|/N_q$; apresenta a redução relativa ao universo elegível da mesma consulta. \\[4pt]
+Latência & Tempo de ponta a ponta e percentis 50 e 95, sob a mesma simulação de atraso e o mesmo limite de concorrência para todas as estratégias. \\[4pt]
+Expansão e exposição & Fração de buscas que passam da primeira rodada; total de nós contatados e campos de consulta transmitidos a cada nó. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\section{Escopo da Solução e Requisitos}
+\label{sec:escopo}
+
+A PoC representa uma federação fictícia voltada à avaliação do roteamento e da expansão progressiva.
+
+\subsection{Escopo da Solução}
+
+O escopo inclui nascimento, casamento e óbito sintéticos; nós simulados com interfaces de consulta; cadastro de cobertura; regras configuráveis; modelo de priorização; orquestrador; logs de auditoria; gerador de dados; e rotina de avaliação. A arquitetura representa o comportamento necessário para testar roteamento, sem pressupor a topologia de uma infraestrutura efetivamente em produção.
+
+Ficam fora do escopo desta PoC a integração com serventias verdadeiras, nomes ou documentos de pessoas reais, validação legal de registros, uso operacional com cidadãos, treinamento federado e acesso irrestrito a nós.
+
+\subsubsection{Modelo de dados e interfaces}
+
+O serviço de cada nó disponibilizará uma operação de consulta que recebe os campos mínimos definidos pela rota e retorna um estado encontrado, candidatos, sem\_resultado, indisponivel ou erro, além de identificadores sintéticos dos candidatos permitidos. O orquestrador receberá a consulta, consultará o cadastro de cobertura, formará a lista ordenada, executará rodadas e devolverá os resultados e a condição de término. O formato e exemplos constam no Apêndice A.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.73\textwidth}}
+\caption{Entidades mínimas da simulação.}\\
+\toprule
+\textbf{Entidade} & \textbf{Campos e finalidade} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Entidade} & \textbf{Campos e finalidade} \\ \midrule
+\endhead
+Nó & Identificador opaco, regiões atendidas, tipos de ato, intervalo temporal, capacidade simulada, estado e latência simulada. \\[4pt]
+Registro & Identificador sintético, tipo de ato, localidade, ano, atributos fictícios de comparação e nó responsável; duplicações controladas serão identificáveis na verdade de referência. \\[4pt]
+Consulta & Identificador, tipo de ato, pistas opcionais de região e época, token sintético opcional, cenário e orçamento da política. \\[4pt]
+Rota & Versão, critérios de elegibilidade, tamanho da rodada, limite máximo de nós, prazo e regra de expansão. \\[4pt]
+Evento de auditoria & Identificadores de consulta e nó, posição na rota, decisão, motivo codificado, versão do modelo/rota, duração e resultado; sem registrar campos fictícios desnecessários da consulta. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\subsection{Requisitos Funcionais}
+
+\begin{description}
+
+\item[RF1.] 
+
+Gerar federações e consultas reproduzíveis a partir de uma semente.
+
+\item[RF2.] 
+
+Restringir os candidatos a $E(q)$ antes da ordenação por regras ou IA.
+
+\item[RF3.] 
+
+Permitir alternar exaustiva, regras e IA com idênticas consultas.
+
+\item[RF4.] 
+
+Expandir em rodadas apenas quando o resultado ainda for insuficiente, até o limite de nós ou o prazo; sinalizar término sem localização.
+
+\item[RF5.] 
+
+Armazenar a versão da configuração e a justificativa de cada consulta, expansão, falha e interrupção.
+
+\item[RF6.] 
+
+Exportar resultados por consulta para comparação pareada e agregada.
+
+\end{description}
+
+\subsection{Requisitos Não-Funcionais}
+
+\begin{itemize}
+
+\item 
+
+Reprodutibilidade: fixar sementes, versão dos dados, parâmetros de geração, partições e dependências.
+
+\item 
+
+Segurança: autenticação de teste, autorização do conjunto elegível, limites por requisição, validação de entrada e isolamento local.
+
+\item 
+
+Auditabilidade: registrar razões legíveis e versões, sem permitir que a configuração de rota amplie o orçamento silenciosamente.
+
+\item 
+
+Falhas: aplicar timeout por nó e global, preservar a contagem de tentativas e continuar apenas dentro da política.
+
+\item 
+
+Desempenho: medir custo e latência; valores de serviço operacional não serão inferidos da simulação.
+
+\end{itemize}
+
+\section{Ameaças, Riscos e Controles}
+\label{sec:threat-model}
+
+O ator de risco é um cliente que tenta consultar repetidamente a federação, um nó que fornece metadados ou resultados incorretos, ou um operador que altera indevidamente a política de roteamento. Embora todos os registros sejam artificiais, esses cenários ajudam a localizar fragilidades de desenho.
+
+\subsection{Principais Ameaças Identificadas}
+
+\begin{itemize}
+\item Consultas repetidas para enumeração de registros.
+\item Metadados de cobertura incorretos ou manipulados.
+\item Alteração indevida de políticas e limites de roteamento.
+\item Respostas falsas, erros e indisponibilidade de nós.
+\end{itemize}
+
+\subsection{Riscos Associados ao Projeto}
+
+\begin{enumerate}
+\item Elevação do custo e da exposição de campos da consulta.
+\item Perda de localização e resultados inconclusivos devido à priorização ou às falhas.
+\item Cobertura desigual entre regiões e viés de avaliação decorrente dos dados sintéticos.
+\item Vazamento da verdade de referência para atributos do modelo, comprometendo a validade experimental.
+\end{enumerate}
+
+\subsection{Controles e Medidas de Mitigação}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+\caption{Riscos previstos e controles da PoC.}\\
+\toprule
+\textbf{Risco} & \textbf{Controle e teste planejados} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Risco} & \textbf{Controle e teste planejados} \\ \midrule
+\endhead
+Enumeração por consultas repetidas & Autenticar chamadas no ambiente simulado, limitar taxa por cliente e número de nós por consulta; simular uma sequência de buscas para observar tentativas bloqueadas. \\[4pt]
+Ampliação indevida de rota & Validar esquema e limites de configuração, versionar cada mudança e registrar qual versão autorizou cada contato. \\[4pt]
+Metadados incorretos ou manipulados & Tratar cadastro como evidência incerta, simular período/região falsos e medir queda de localização; não usar probabilidades como autorização para acessar outros nós. \\[4pt]
+Resposta falsa ou nó indisponível & Validar contrato de resposta, contar timeouts e erros, continuar a busca dentro do orçamento e distinguir ``não encontrado de ``inconclusivo. \\[4pt]
+Cobertura desigual por região & Reportar localização por estrato e investigar se o modelo privilegia regiões com mais exemplos; comparar regras e IA com o mesmo teto de consultas. \\[4pt]
+Vazamento em logs e treino & Usar somente valores fictícios, guardar motivos e identificadores técnicos mínimos e impedir que a verdade de referência entre como atributo de predição. \\[4pt]
+\bottomrule
+\end{longtable}
+
+\section{Metodologia de Desenvolvimento da PoC}
+\label{sec:metodologia}
+
+Esta entrega descreve a metodologia planejada. A implementação e os experimentos ainda deverão produzir evidências verificáveis; os exemplos de contrato não representam execução do sistema.
+
+\subsection{Fases de Implementação}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.81\textwidth}}
+\caption{Plano de oito semanas, preservando as etapas da proposta inicial.}\\
+\toprule
+\textbf{Semana} & \textbf{Atividade e artefato verificável} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Semana} & \textbf{Atividade e artefato verificável} \\ \midrule
+\endhead
+1 & Fechar escopo, contratos, métricas, ameaças e parâmetros do piloto. \\[4pt]
+2 & Gerar federação e registros sintéticos; documentar sementes e verdade. \\[4pt]
+3 & Implementar banco, cadastro e APIs de nós com falhas configuráveis. \\[4pt]
+4 & Implementar orquestrador, rota por regras e busca exaustiva; validar métricas. \\[4pt]
+5 & Treinar priorizador, evitar vazamento e avaliar calibração na validação. \\[4pt]
+6 & Implementar rodadas, orçamentos, prazos e eventos de auditoria. \\[4pt]
+7 & Executar experimentos pareados, estratos e cenários de ameaça/falha. \\[4pt]
+8 & Analisar resultados, redigir relatório final e preparar demonstração. \\[4pt]
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Pipelines / Módulos Desenvolvidos}
+
+Os módulos abaixo compõem a arquitetura proposta; sua implementação não está comprovada pelo material disponível.
+
+\begin{itemize}
+\item Gerador sintético: produzir federação, registros, consultas e tabela isolada de verdade de referência.
+\item Cadastro e política: definir cobertura, elegibilidade, orçamento, prazos e versões.
+\item Priorizador: ordenar os mesmos nós elegíveis por regras, IA ou sorteio.
+\item APIs dos nós: responder consultas e simular atrasos, falhas e candidatos.
+\item Orquestrador: executar lotes, avaliar suficiência e registrar a condição de término.
+\item Auditoria e avaliação: exportar eventos e calcular métricas pareadas.
+\end{itemize}
+
+\subsubsection{Dados sintéticos e verdade de referência}
+
+Como configuração inicial, planeja-se gerar 30 nós, distribuídos por seis regiões fictícias, aproximadamente 18 mil registros dos três atos e 3 mil consultas. Os números poderão ser ajustados após um piloto técnico e serão documentados antes da medição final. A geração controlará assimetria entre regiões, intervalos de cobertura, duplicatas e consultas sem registro. Cada registro terá seu nó gerador armazenado em uma tabela de verdade que não será entregue ao priorizador durante a execução.
+
+As consultas cobrirão: (i) pistas completas; (ii) ausência de região ou ano; (iii) pistas ambíguas; (iv) região pouco representada; (v) nós indisponíveis ou lentos; (vi) metadados incorretos; e (vii) ausência de registro alcançável. A proporção de cada categoria e as sementes de geração serão fixadas em um manifesto. Para evitar que versões da mesma consulta apareçam em treino e teste, a separação será agrupada pelo identificador do registro alvo e estratificada por tipo e cenário. Divisão inicial: 60\% treino, 20\% validação, 20\% teste. Casos sem alvo integrarão estratos próprios.
+
+\subsubsection{Estratégias comparadas}
+
+\begin{enumerate}
+
+\item 
+
+Exaustiva: consulta todos os nós elegíveis, fornece o conjunto de referência e registra custo e tempo. Sob nós indisponíveis, a referência é o que pode ser encontrado nas mesmas condições de falha.
+
+\item 
+
+Regras: ordena por correspondência de tipo de ato, região e período; empates usam critério fixo. Usa o mesmo teto e as mesmas rodadas da estratégia de IA.
+
+\item 
+
+IA: classificador estima $p(y_{q,n}=1\mid x_{q,n})$, em que $y_{q,n}=1$ indica que o nó $n$ contém pelo menos um registro relevante para $q$. Ordena por pontuação decrescente e obedece aos mesmos limites.
+
+\item 
+
+Aleatória sob orçamento: controle simples para verificar se o ganho decorre da informação de cobertura, e não apenas de consultar menos nós.
+
+\end{enumerate}
+
+Os atributos $x_{q,n}$ serão calculados antes do contato com $n$: compatibilidade de ato, distância ou coincidência de região, sobreposição do ano informado com o intervalo de cobertura, presença/ausência de pistas e estatísticas agregadas de cobertura disponíveis no cadastro. O rótulo, a resposta real do nó, o identificador do registro alvo e qualquer campo produzido depois do contato não poderão ser usados como entrada. O ajuste da regressão logística ocorrerá apenas no treino; hiperparâmetros, calibração e orçamento serão escolhidos pela validação e congelados para o teste. A interpretação de coeficientes considerará o pré-processamento e o sentido de cada atributo.
+
+\subsubsection{Orquestração da busca}
+
+O cadastro e a política formam o conjunto de nós elegíveis. Cada estratégia produz uma ordenação sobre esse mesmo conjunto. A primeira rodada consulta até $b$ nós; uma resposta inequivocamente compatível com a chave sintética pode encerrar a busca. Respostas ambíguas, parciais, vazias ou falhas provocam uma nova rodada, enquanto houver orçamento e prazo. O critério de suficiência será determinístico e idêntico para regras e IA; o modelo não decide se o conteúdo de um ato é verdadeiro.
+
+\begin{lstlisting}[caption={Esboço da política de busca progressiva.}]
+elegiveis = autorizar_e_filtrar(consulta, politica)
+ordenados = priorizar(elegiveis, consulta, estrategia)
+para cada rodada em lotes(ordenados, tamanho=b):
+    se tentativas >= K ou prazo_global_esgotado: interromper
+    consultar proximo lote dentro do limite restante
+    registrar no, motivo, versoes, duracao e resposta
+    se resposta suficiente segundo regra deterministica: encerrar
+retornar encontrado, ambiguo ou inconclusivo, com trilha de auditoria
+\end{lstlisting}
+
+Na configuração inicial, serão avaliados limites $K=\lceil0{,}25N_q\rceil$, $\lceil0{,}50N_q\rceil$ e $\lceil0{,}75N_q\rceil$, além da busca exaustiva. O tamanho inicial de rodada será $b=3$, sujeito a ajuste apenas na validação. Todas as estratégias usarão o mesmo limite de concorrência (inicialmente quatro chamadas) e a mesma distribuição de atraso. Se um caso continuar ambíguo ao atingir $K$, a resposta será inconclusiva e poderá recomendar análise humana; a política não autoriza varredura ilimitada.
+
+\subsection{Ferramentas e Tecnologias Utilizadas}
+
+As tecnologias selecionadas para a implementação planejada são:
+
+\begin{itemize}
+
+\item 
+
+Python/FastAPI: serviços de consulta dos nós e API do orquestrador, com validação dos contratos \cite{ref6}.
+
+\item 
+
+PostgreSQL: registros artificiais, cadastro de nós e eventos; tabelas separadas impedirão que o modelo leia a verdade de referência.
+
+\item 
+
+YAML ou JSON: rotas declarativas validadas e versionadas.
+
+\item 
+
+pandas, NumPy e scikit-learn: geração, análise e modelo tabular; gráficos e relatórios derivados dos resultados exportados.
+
+\item 
+
+Docker (se necessário): inicialização reproduzível do banco e dos serviços, com configuração local sem acesso a dados reais.
+
+\end{itemize}
+
+\subsection{Critérios de Aceitação da PoC}
+
+Ao final da PoC, serão entregues o código e a configuração versionados, um gerador sintético reproduzível, APIs simuladas, a implementação das quatro estratégias, exportações de experimentos, gráficos/tabelas, trilhas de auditoria e um relatório com resultados, falhas e limitações. A aceitação da PoC requer que: (i) os experimentos possam ser repetidos com as sementes documentadas; (ii) nenhum fluxo ultrapasse orçamento e conjunto elegível; (iii) todas as estratégias recebam as mesmas consultas; (iv) a taxa de localização e o custo sejam relatados por cenário; e (v) o relatório distinga dados medidos de hipóteses. A meta quantitativa da Seção~\ref{sec:objetivos} serve para avaliar o desempenho, não para descartar uma implementação correta que apresente resultado negativo.
+
+\section{Avaliação Experimental}
+\label{sec:avaliacao}
+
+Os experimentos ainda serão executados. O mesmo conjunto de consultas, as mesmas falhas sorteadas e as mesmas sementes serão reutilizados para cada estratégia em uma rodada de comparação. Resultados por consulta permitirão comparações pareadas. A análise apresentará médias e percentis, curvas por orçamento e intervalos de confiança por reamostragem de consultas agrupadas por alvo. Serão feitas ao menos três sementes independentes de geração.
+
+As subseções a seguir descrevem experimentos previstos. Não há resultados numéricos nem evidências de execução a relatar nesta versão.
+
+\subsection{Experimento 1 --- Pistas completas e cobertura correta}
+
+Usar consultas com pistas completas e cadastro correto. Comparar exaustiva, regras, IA e aleatória nos três orçamentos definidos.
+
+\begin{itemize}
+\item Localização relativa e cobertura de registros.
+\item Nós contatados, consultas evitadas e latência.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 2 --- Pistas incompletas ou ambíguas}
+
+Omitir região ou ano e incluir pistas ambíguas, mantendo a mesma consulta para todas as estratégias.
+
+\begin{itemize}
+\item Frequência de expansão e resultados inconclusivos.
+\item Perda de cobertura por tipo de ato.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 3 --- Falhas e cobertura desigual}
+
+Introduzir nós lentos ou indisponíveis e regiões com baixa cobertura. Reutilizar as mesmas falhas sorteadas nas comparações.
+
+\begin{itemize}
+\item Percentil 95 de latência e localização relativa.
+\item Distribuição das falhas e localização por região.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 4 --- Metadados incorretos}
+
+Simular incorreções de região e período no cadastro de cobertura.
+
+\begin{itemize}
+\item Degradação da ordenação e consulta de nós inesperados.
+\item Utilidade das justificativas registradas.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Experimento 5 --- Consultas abusivas}
+
+Simular uma sequência de buscas repetidas contra o ambiente local.
+
+\begin{itemize}
+\item Tentativas bloqueadas pelos limites por cliente.
+\item Respeito ao orçamento e integridade dos eventos de auditoria.
+\end{itemize}
+
+Resultados e análise: pendentes de execução.
+
+\subsection{Critério de comparação entre estratégias}
+
+O modelo será considerado útil frente às regras somente se entregar uma melhora de localização ao mesmo custo, ou o mesmo nível de localização com menos nós, com incerteza e variações por estrato explicitadas. A busca exaustiva é referência de cobertura, mas pode consultar muitos nós; a aleatória mede um piso simples. Se o conjunto sintético favorecer em excesso os atributos usados na geração, a análise deverá apontar esse viés em vez de atribuir o ganho à generalização do modelo.
+
+\section{Discussão}
+\label{sec:discussao}
+
+A discussão permanece prospectiva, pois os experimentos ainda não foram executados.
+
+\subsection{Alcance dos Objetivos}
+
+O material estabelece escopo, contratos, estratégias e um protocolo de avaliação. O atendimento às metas quantitativas ainda não pode ser determinado. Um resultado negativo deverá ser reportado, sem selecionar o orçamento com base no conjunto de teste.
+
+\subsection{Limitações Identificadas}
+
+\subsubsection{Limitações Técnicas}
+
+As principais limitações antecipadas são a distribuição gerada dos dados, o cadastro de cobertura simplificado, atrasos artificiais, ausência de integração real, dependência da regra sintética de correspondência e o pequeno número de tipos de ato.
+
+\subsubsection{Limitações de Segurança}
+
+Resultados não fundamentam afirmações sobre capacidade jurídica, segurança em produção ou cumprimento integral da LGPD. Antes de qualquer avaliação em infraestrutura real, seriam necessários acordo institucional, avaliação de riscos, definição de papéis, contratos de dados, controles operacionais e testes autorizados.
+
+\subsection{Comparação com o Estado da Arte}
+
+A proposta se apoia em seleção de fontes para recuperação distribuída \cite{ref1,ref2}. A avaliação interna comparará regras, IA e controle aleatório; ainda não há resultados que permitam afirmar superioridade frente aos trabalhos citados.
+
+\subsection{Trade-offs Segurança vs. Usabilidade}
+
+Ao final, serão discutidos os casos em que a expansão recuperou registros inicialmente perdidos, o custo adicional dessas expansões e os casos que continuaram inconclusivos por causa do orçamento. A análise também comparará a economia de consultas com possíveis aumentos de latência: uma varredura exaustiva paralela pode terminar rapidamente, apesar de contactar mais fontes. Por isso, custo e tempo serão mostrados separadamente.
+
+Orçamento e prazos limitam exposição e consumo de recursos, mas podem deixar consultas inconclusivas. Os motivos de término deverão permitir que o usuário compreenda essa limitação.
+
+\subsection{Implicações Práticas}
+
+\subsubsection{Para Usuários e Stakeholders}
+
+A PoC deverá tornar visíveis os nós contatados e o motivo de encerramento. Resultados inconclusivos poderão demandar análise humana e não significarão inexistência do registro.
+
+\subsubsection{Para Políticas Públicas}
+
+A simulação não sustenta recomendações de adoção operacional. Qualquer aplicação institucional dependerá de autorização, governança, avaliação de riscos e validação com especialistas do domínio.
+
+\section{Conclusões e Próximos Passos}
+\label{sec:conclusoes}
+
+A proposta estabelece um caminho verificável para testar a REF-05: começar pela consulta exaustiva em dados sintéticos, acrescentar uma rota por regras, treinar um modelo simples para priorização e medir a busca progressiva sob limites idênticos. A combinação de cobertura, custo, latência e exposição deverá indicar em quais cenários essa priorização é vantajosa e onde a expansão falha. Nenhuma conclusão empírica é antecipada neste plano.
+
+\subsection{Síntese das Evidências}
+
+\begin{itemize}
+\item Foi documentada uma proposta de arquitetura e contratos para a simulação.
+\item Foram especificadas estratégias e métricas de comparação.
+\item Foram planejados cenários de falha e controles de segurança.
+\item Não foram apresentados resultados experimentais ou evidências de implementação executada.
+\end{itemize}
+
+\subsection{Contribuições}
+
+\begin{enumerate}
+\item Especificação de uma PoC reproduzível para estudar a REF-05.
+\item Plano de comparação sob condições e limites comuns.
+\item Mapeamento de riscos, controles e limites de interpretação.
+\end{enumerate}
+
+\subsection{Trabalhos Futuros}
+
+Os horizontes abaixo organizam possibilidades de evolução conforme o template; não representam compromissos de execução. O plano imediato de oito semanas consta na metodologia.
+
+\subsubsection{Curto Prazo (3--6 meses)}
+
+\begin{itemize}
+\item Implementar e validar os componentes e contratos planejados.
+\item Executar os experimentos e documentar resultados, falhas e parâmetros congelados.
+\end{itemize}
+
+\subsubsection{Médio Prazo (6--12 meses)}
+
+\begin{itemize}
+\item Avaliar metadados de cobertura mais realistas.
+\item Investigar distribuições que mudam ao longo do tempo e revisar os limites da priorização.
+\end{itemize}
+
+\subsubsection{Longo Prazo (1--2 anos)}
+
+\begin{itemize}
+\item Considerar validação controlada com especialistas do domínio.
+\item Avaliar eventual estudo institucional com dados ou serviços reais somente após autorização e desenho de governança próprio.
+\end{itemize}
+
+\subsection{Recomendações}
+
+Manter a verdade de referência isolada do modelo, congelar configurações antes do teste e distinguir resultados medidos de hipóteses. Relatar limitações da distribuição sintética e preservar limites de acesso e orçamento em todas as estratégias.
+
+\section{Checklist de Conformidade (LGPD / Ética / Segurança)}
+\label{sec:checklist}
+
+Este checklist registra atendimento \textbf{previsto}, ainda não validado por execução, e lacunas para produção. Não constitui certificação de conformidade. Os artigos mencionados são da LGPD \cite{ref3}.
+
+\subsection{Lei Geral de Proteção de Dados (LGPD)}
+
+\begin{itemize}
+\item \textbf{Minimização de dados (Art. 6º, III)} \\ Atendimento: Somente registros fictícios e campos mínimos por chamada. \\ Lacuna: Definir dados estritamente necessários por caso de uso real.
+\item \textbf{Finalidade específica (Art. 6º, I)} \\ Atendimento: Finalidade experimental delimitada à avaliação do roteamento. \\ Lacuna: Definir base legal e finalidade de eventual tratamento real.
+\item \textbf{Transparência (Art. 6º, VI)} \\ Atendimento: Versionamento das políticas e justificativa dos contatos. \\ Lacuna: Definir comunicação ao titular e responsabilidades entre agentes.
+\item \textbf{Segurança (Art. 46)} \\ Atendimento: Autenticação de teste, limites e logs mínimos. \\ Lacuna: Implantar e validar controles institucionais e resposta a incidentes.
+\item \textbf{Não discriminação (Art. 6º, IX)} \\ Atendimento: Localização medida por região e tipo de ato. \\ Lacuna: Avaliar impacto social e vieses em dados reais.
+\end{itemize}
+
+\subsection{Segurança da Informação}
+
+\begin{itemize}
+\item \textbf{Acesso e Controle} \\ Atendimento: Elegibilidade aplicada antes da ordenação e autenticação de teste. \\ Lacuna: Validar controle institucional de acesso.
+\item \textbf{Integridade e Reprodutibilidade} \\ Atendimento: Sementes, manifesto e versões de dados, rotas e modelo. \\ Lacuna: Concluir implementação e governança de mudanças.
+\item \textbf{Proteções Técnicas} \\ Atendimento: Validação de entrada, timeouts, orçamento e isolamento local. \\ Lacuna: Validar criptografia, operação, monitoramento e auditoria independente.
+\end{itemize}
+
+\subsection{Ética e IA Responsável}
+
+\begin{itemize}
+\item \textbf{Transparência Experimental} \\ Atendimento: Separação explícita entre planejamento e resultados. \\ Lacuna: Executar e publicar métricas e limitações.
+\item \textbf{Responsabilidade} \\ Atendimento: IA restrita à ordem das fontes; aceitação separada da pontuação. \\ Lacuna: Definir responsáveis e revisão humana para casos reais inconclusivos.
+\item \textbf{Impacto Social} \\ Atendimento: Avaliação por estratos e uso exclusivo de dados fictícios. \\ Lacuna: Estudar efeitos sobre pessoas e instituições antes de aplicação real.
+\end{itemize}
+
+\subsection{Ações Necessárias para Maturidade em Produção}
+
+\begin{itemize}
+\item Obter acordo institucional e autorizações para testes.
+\item Definir finalidade, base legal, papéis e contratos de dados.
+\item Implantar controles de acesso, criptografia, retenção e resposta a incidentes.
+\item Realizar avaliação de riscos, testes autorizados e validação independente.
+\end{itemize}
+
+\printbibliography
+
+\appendix
+
+\section{Detalhes de Implementação}
+\label{app:implementacao}
+
+A arquitetura prevista conecta gerador sintético, banco, cadastro, APIs dos nós, priorizador, orquestrador e avaliação. Os contratos abaixo são ilustrativos; o material de origem não fornece repositório executável.
+
+\subsection{Estrutura de Diretórios}
+
+A estrutura física de diretórios ainda não foi documentada. Sua definição deverá acompanhar a implementação dos módulos previstos.
+
+\subsection{Comandos para Reprodução}
+
+\subsubsection{Instalação de Dependências}
+
+Os comandos e versões exatas serão registrados após a preparação do ambiente.
+
+\subsubsection{Execução do Experimento Principal}
+
+O comando de execução, as sementes e o manifesto deverão acompanhar os artefatos de implementação. Ainda não há comando validado disponível nesta entrega.
+
+\subsection{Contratos e Configuração}
+
+Os exemplos são ilustrativos e mostram a separação entre dados de consulta, política e resultado. Os identificadores não correspondem a pessoas reais.
+
+\begin{lstlisting}[caption={Exemplo de entrada sintética do orquestrador.}]
+{
+    "consulta_id": "Q-0081",
+    "tipo_ato": "nascimento",
+    "regiao": "R2",
+    "ano": 2008,
+    "token_sintetico": "T-81"
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Exemplo de parâmetros de rota; valores iniciais para o piloto.}]
+versao: "ref05-piloto-1"
+tipos: [nascimento, casamento, obito]
+max_fracao_nos: 0.50
+tamanho_rodada: 3
+concorrencia_maxima: 4
+prazo_global_ms: 5000
+timeout_no_ms: 800
+registrar_motivos: true
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Exemplo de retorno sintético; não é resultado experimental.}]
+{
+    "consulta_id": "Q-0081",
+    "estado": "encontrado",
+    "registros_sinteticos": ["REC-132"],
+    "nos_contatados": ["N-03", "N-11", "N-17"],
+    "motivo_termino": "correspondencia_suficiente",
+    "versao_rota": "ref05-piloto-1",
+    "versao_modelo": "logreg-piloto-1"
+}
+\end{lstlisting}
+
+
+
+\section{Exemplos Adicionais de Resultados}
+\label{app:exemplos}
+
+Não há resultados experimentais adicionais disponíveis. O exemplo de retorno do apêndice anterior demonstra somente o formato de resposta e não constitui evidência de execução.
+
+\section{Código-fonte}
+\label{app:codigo}
+
+O endereço do repositório não foi informado no material de origem. O código e as configurações versionadas integram os entregáveis previstos.
+
+\end{document}

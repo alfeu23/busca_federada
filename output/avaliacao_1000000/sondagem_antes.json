@@ -1,0 +1,17 @@
+{
+  "http_ms": 5695.602832999612,
+  "state": "inconclusivo",
+  "reason": "prazo_global_esgotado",
+  "candidates": 13622,
+  "metrics": {
+    "contacted_nodes": 21,
+    "elapsed_ms": 5601.932958999896,
+    "expansions": 6,
+    "transmitted_fields": 84,
+    "request_bytes": 3339,
+    "response_bytes": 1809040,
+    "inference_ms": 0.01554200025566388,
+    "execution_ms": 5634.911125000144
+  },
+  "query_id": "f0a7f278-bcee-4e06-bb92-a78087f5a5b9"
+}

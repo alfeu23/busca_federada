@@ -1,0 +1,20 @@
+{
+  "records": 100000,
+  "nodes": 60,
+  "acts": {
+    "nascimento": 33334,
+    "casamento": 33333,
+    "obito": 33333
+  },
+  "missing_fields": {
+    "name": 10063,
+    "event_year": 10057,
+    "region": 10041
+  },
+  "distinct_known_names": 72243,
+  "repeated_names": 12004,
+  "examples": 21,
+  "batch_id": "94b1fa4d2f079787",
+  "seed": 20261118,
+  "file_bytes": 25032483
+}

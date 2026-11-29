@@ -1,0 +1,17 @@
+{
+  "http_ms": 1397.293584000181,
+  "state": "inconclusivo",
+  "reason": "candidatos_nao_confirmados",
+  "candidates": 23583,
+  "metrics": {
+    "contacted_nodes": 60,
+    "elapsed_ms": 1235.9570830003577,
+    "expansions": 19,
+    "transmitted_fields": 240,
+    "request_bytes": 9540,
+    "response_bytes": 3131037,
+    "inference_ms": 0.017833000129030552,
+    "execution_ms": 1295.9588339999755
+  },
+  "query_id": "c705b10d-0ce3-4b9f-b46e-703e50a0ecd6"
+}

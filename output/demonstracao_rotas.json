@@ -1,0 +1,520 @@
+[
+  {
+    "state": "encontrado",
+    "reason": "correspondencia_suficiente",
+    "confirmed": [
+      {
+        "id": "REC-nascimento",
+        "act": "nascimento",
+        "token": "T-81"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "REC-9",
+        "act": "nascimento",
+        "token": "T-9"
+      }
+    ],
+    "contacted": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06"
+    ],
+    "events": [
+      {
+        "type": "start",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 0.008624999964013114,
+        "reason": "primeira_rodada",
+        "eligible_count": 30,
+        "budget": 15
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2686249999660504,
+        "node": "N-01",
+        "state": "indisponivel",
+        "duration_ms": 1.219042000002446,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 37
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2905000000955624,
+        "node": "N-02",
+        "state": "candidatos",
+        "duration_ms": 1.2110000000120635,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 82
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2993750001442095,
+        "node": "N-03",
+        "state": "sem_resultado",
+        "duration_ms": 1.2037090000376338,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 38
+      },
+      {
+        "type": "expansion",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.343000000133543,
+        "round": 2,
+        "reason": "evidencia_insuficiente_com_limites",
+        "evidence_reasons": [
+          "candidatos_nao_confirmados",
+          "falha_ou_resposta_parcial",
+          "resposta_vazia"
+        ],
+        "next_nodes": [
+          "N-04",
+          "N-05",
+          "N-06"
+        ],
+        "remaining_budget": 12,
+        "remaining_ms": 4998.657707999882
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 2.5504170000658632,
+        "node": "N-04",
+        "state": "sem_resultado",
+        "duration_ms": 1.1786659999870608,
+        "round": 2,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 38
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 2.5689579999834677,
+        "node": "N-05",
+        "state": "encontrado",
+        "duration_ms": 1.1878749999141291,
+        "round": 2,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 92
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 2.5766670000848535,
+        "node": "N-06",
+        "state": "sem_resultado",
+        "duration_ms": 1.1890420000781887,
+        "round": 2,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 98,
+        "response_bytes": 38
+      },
+      {
+        "type": "termination",
+        "query_id": "Q-nascimento",
+        "route_version": "ref05-nascimento-v1",
+        "policy_version": "ref05-nascimento-v1",
+        "model_version": null,
+        "elapsed_ms": 2.614624999978332,
+        "state": "encontrado",
+        "reason": "correspondencia_suficiente",
+        "attempts": 6,
+        "budget": 15
+      }
+    ],
+    "route_version": "ref05-nascimento-v1",
+    "model_version": null,
+    "elapsed_ms": 2.6137920001474413,
+    "query_id": "Q-nascimento",
+    "purpose": "localizar_nascimento_sintetico",
+    "policy_version": "ref05-nascimento-v1",
+    "checklist": [
+      {
+        "step": "localizar_registro",
+        "kind": "obrigatoria",
+        "state": "concluida",
+        "reason": "correspondencia_suficiente"
+      },
+      {
+        "step": "resumir_candidatos",
+        "kind": "opcional",
+        "state": "concluida",
+        "reason": "candidatos_preservados"
+      },
+      {
+        "step": "expandir_busca",
+        "kind": "condicional",
+        "state": "concluida",
+        "reason": "expansao_executada"
+      }
+    ],
+    "route_complete": true,
+    "confirmed_sources": {
+      "REC-nascimento": [
+        "N-05"
+      ]
+    },
+    "candidate_sources": {
+      "REC-9": [
+        "N-02"
+      ]
+    },
+    "request_bytes": 588,
+    "response_bytes": 325
+  },
+  {
+    "state": "encontrado",
+    "reason": "correspondencia_suficiente",
+    "confirmed": [
+      {
+        "id": "REC-casamento",
+        "act": "casamento",
+        "token": "T-81"
+      }
+    ],
+    "candidates": [],
+    "contacted": [
+      "N-01",
+      "N-02",
+      "N-03"
+    ],
+    "events": [
+      {
+        "type": "start",
+        "query_id": "Q-casamento",
+        "route_version": "ref05-casamento-v1",
+        "policy_version": "ref05-casamento-v1",
+        "model_version": null,
+        "elapsed_ms": 0.005874999942534487,
+        "reason": "primeira_rodada",
+        "eligible_count": 30,
+        "budget": 15
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-casamento",
+        "route_version": "ref05-casamento-v1",
+        "policy_version": "ref05-casamento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2005420001059974,
+        "node": "N-01",
+        "state": "sem_resultado",
+        "duration_ms": 1.166290999890407,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 95,
+        "response_bytes": 38
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-casamento",
+        "route_version": "ref05-casamento-v1",
+        "policy_version": "ref05-casamento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2119170000914892,
+        "node": "N-02",
+        "state": "encontrado",
+        "duration_ms": 1.164792000054149,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 95,
+        "response_bytes": 90
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-casamento",
+        "route_version": "ref05-casamento-v1",
+        "policy_version": "ref05-casamento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2184170000182348,
+        "node": "N-03",
+        "state": "sem_resultado",
+        "duration_ms": 1.1647500000435684,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 95,
+        "response_bytes": 38
+      },
+      {
+        "type": "termination",
+        "query_id": "Q-casamento",
+        "route_version": "ref05-casamento-v1",
+        "policy_version": "ref05-casamento-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2512089999745513,
+        "state": "encontrado",
+        "reason": "correspondencia_suficiente",
+        "attempts": 3,
+        "budget": 15
+      }
+    ],
+    "route_version": "ref05-casamento-v1",
+    "model_version": null,
+    "elapsed_ms": 1.2505419999797596,
+    "query_id": "Q-casamento",
+    "purpose": "localizar_casamento_sintetico",
+    "policy_version": "ref05-casamento-v1",
+    "checklist": [
+      {
+        "step": "localizar_registro",
+        "kind": "obrigatoria",
+        "state": "concluida",
+        "reason": "correspondencia_suficiente"
+      },
+      {
+        "step": "resumir_candidatos",
+        "kind": "opcional",
+        "state": "nao_executada",
+        "reason": "sem_candidatos"
+      },
+      {
+        "step": "expandir_busca",
+        "kind": "condicional",
+        "state": "nao_executada",
+        "reason": "expansao_nao_executada"
+      }
+    ],
+    "route_complete": true,
+    "confirmed_sources": {
+      "REC-casamento": [
+        "N-02"
+      ]
+    },
+    "candidate_sources": {},
+    "request_bytes": 285,
+    "response_bytes": 166
+  },
+  {
+    "state": "encontrado",
+    "reason": "correspondencia_suficiente",
+    "confirmed": [
+      {
+        "id": "REC-obito",
+        "act": "obito",
+        "token": "T-81"
+      }
+    ],
+    "candidates": [],
+    "contacted": [
+      "N-01",
+      "N-02",
+      "N-03"
+    ],
+    "events": [
+      {
+        "type": "start",
+        "query_id": "Q-obito",
+        "route_version": "ref05-obito-v1",
+        "policy_version": "ref05-obito-v1",
+        "model_version": null,
+        "elapsed_ms": 0.0038749999475840013,
+        "reason": "primeira_rodada",
+        "eligible_count": 30,
+        "budget": 15
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-obito",
+        "route_version": "ref05-obito-v1",
+        "policy_version": "ref05-obito-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2007079999420966,
+        "node": "N-01",
+        "state": "sem_resultado",
+        "duration_ms": 1.171375000012631,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 83,
+        "response_bytes": 38
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-obito",
+        "route_version": "ref05-obito-v1",
+        "policy_version": "ref05-obito-v1",
+        "model_version": null,
+        "elapsed_ms": 1.210041999911482,
+        "node": "N-02",
+        "state": "encontrado",
+        "duration_ms": 1.1708749998433632,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 83,
+        "response_bytes": 82
+      },
+      {
+        "type": "contact",
+        "query_id": "Q-obito",
+        "route_version": "ref05-obito-v1",
+        "policy_version": "ref05-obito-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2161249999280699,
+        "node": "N-03",
+        "state": "sem_resultado",
+        "duration_ms": 1.170709000007264,
+        "round": 1,
+        "reason": "consulta_na_ordem_priorizada",
+        "request_fields": [
+          "id",
+          "act",
+          "token",
+          "purpose"
+        ],
+        "request_bytes": 83,
+        "response_bytes": 38
+      },
+      {
+        "type": "termination",
+        "query_id": "Q-obito",
+        "route_version": "ref05-obito-v1",
+        "policy_version": "ref05-obito-v1",
+        "model_version": null,
+        "elapsed_ms": 1.2506670000220765,
+        "state": "encontrado",
+        "reason": "correspondencia_suficiente",
+        "attempts": 3,
+        "budget": 15
+      }
+    ],
+    "route_version": "ref05-obito-v1",
+    "model_version": null,
+    "elapsed_ms": 1.2501250000696018,
+    "query_id": "Q-obito",
+    "purpose": "localizar_obito_sintetico",
+    "policy_version": "ref05-obito-v1",
+    "checklist": [
+      {
+        "step": "localizar_registro",
+        "kind": "obrigatoria",
+        "state": "concluida",
+        "reason": "correspondencia_suficiente"
+      },
+      {
+        "step": "resumir_candidatos",
+        "kind": "opcional",
+        "state": "nao_executada",
+        "reason": "sem_candidatos"
+      },
+      {
+        "step": "expandir_busca",
+        "kind": "condicional",
+        "state": "nao_executada",
+        "reason": "expansao_nao_executada"
+      }
+    ],
+    "route_complete": true,
+    "confirmed_sources": {
+      "REC-obito": [
+        "N-02"
+      ]
+    },
+    "candidate_sources": {},
+    "request_bytes": 249,
+    "response_bytes": 158
+  }
+]

@@ -1,0 +1,12 @@
+*
+!requirements.lock
+!alembic.ini
+!migrations/
+!migrations/**
+!ref05/
+!ref05/**
+!scripts/
+!scripts/container_start.py
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

@@ -1,0 +1,294 @@
+[
+  {
+    "scenario": "full_name",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "João Vitor Alves da Conceição",
+        "year": 2000,
+        "region": "R4"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 10
+  },
+  {
+    "scenario": "partial_name",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Nathan",
+        "year": 2000,
+        "region": "R4"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 20
+  },
+  {
+    "scenario": "accents_and_case",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "ANA CLARA CUNHA FERREIRA",
+        "year": 2023,
+        "region": "R3"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 2
+  },
+  {
+    "scenario": "missing_clues",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "Maria Flor Araújo Albuquerque",
+        "year": null,
+        "region": null
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "conflicting_clues",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Daniela da Rocha da Paz",
+        "year": 2000,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 3
+  },
+  {
+    "scenario": "full_name",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "João Vitor Alves da Conceição",
+        "year": 2004,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 6
+  },
+  {
+    "scenario": "partial_name",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "Maria",
+        "year": 2022,
+        "region": null
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 215
+  },
+  {
+    "scenario": "accents_and_case",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "NICOLE SIQUEIRA GUERRA",
+        "year": 2020,
+        "region": "R5"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "missing_clues",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "Maria Julia Cavalcanti Cardoso",
+        "year": null,
+        "region": null
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 4
+  },
+  {
+    "scenario": "conflicting_clues",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "Ana Julia Ribeiro Rios",
+        "year": 2000,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "full_name",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Stephany Pacheco Nogueira",
+        "year": 2000,
+        "region": "R5"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "partial_name",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "Maria",
+        "year": 2018,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 206
+  },
+  {
+    "scenario": "accents_and_case",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "JOAO GABRIEL PIMENTA DA COSTA",
+        "year": 2023,
+        "region": "R4"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 2
+  },
+  {
+    "scenario": "missing_clues",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Lucas Pacheco Pinto",
+        "year": null,
+        "region": null
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 2
+  },
+  {
+    "scenario": "conflicting_clues",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "Mathias Nascimento Brito",
+        "year": 2000,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "full_name",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "José Barbosa Pimenta",
+        "year": null,
+        "region": "R4"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "partial_name",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Eduardo",
+        "year": 2017,
+        "region": "R5"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 14
+  },
+  {
+    "scenario": "accents_and_case",
+    "request": {
+      "act": "obito",
+      "purpose": "localizar_obito_sintetico",
+      "person": {
+        "name": "JOAO MONTENEGRO CAVALCANTI",
+        "year": 2021,
+        "region": "R1"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "missing_clues",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "João Vitor Alves da Conceição",
+        "year": null,
+        "region": null
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 10
+  },
+  {
+    "scenario": "conflicting_clues",
+    "request": {
+      "act": "casamento",
+      "purpose": "localizar_casamento_sintetico",
+      "person": {
+        "name": "Isaque Nunes da Rocha",
+        "year": 2026,
+        "region": "R6"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 1
+  },
+  {
+    "scenario": "absent",
+    "request": {
+      "act": "nascimento",
+      "purpose": "localizar_nascimento_sintetico",
+      "person": {
+        "name": "ZZZ_INEXISTENTE_SYNTHETIC"
+      },
+      "budget_fraction": 1
+    },
+    "expected_candidates_in_batch": 0
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "act": "obito",
+  "version": "ref05-obito-v1",
+  "purpose": "localizar_obito_sintetico",
+  "request_fields": ["id", "act", "purpose", "token"],
+  "steps": [
+    {"id": "localizar_registro", "kind": "obrigatoria", "condition": "sempre"},
+    {"id": "resumir_candidatos", "kind": "opcional", "condition": "existem_candidatos"},
+    {"id": "expandir_busca", "kind": "condicional", "condition": "evidencia_insuficiente_com_limites"}
+  ],
+  "policy": {"fraction": 0.5, "batch_size": 3, "concurrency": 4, "deadline_ms": 5000, "node_timeout_ms": 800}
+}

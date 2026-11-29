@@ -1,0 +1,65 @@
+{
+  "act": "casamento",
+  "version": "ref05-casamento-v2",
+  "purpose": "localizar_casamento_sintetico",
+  "request_fields": [
+    "id",
+    "act",
+    "purpose",
+    "token"
+  ],
+  "steps": [
+    {
+      "id": "localizar_registro",
+      "kind": "obrigatoria",
+      "condition": "sempre"
+    },
+    {
+      "id": "resumir_candidatos",
+      "kind": "opcional",
+      "condition": "existem_candidatos"
+    },
+    {
+      "id": "expandir_busca",
+      "kind": "condicional",
+      "condition": "evidencia_insuficiente_com_limites"
+    }
+  ],
+  "policy": {
+    "fraction": 1.0,
+    "batch_size": 3,
+    "concurrency": 4,
+    "deadline_ms": 5000,
+    "node_timeout_ms": 800
+  },
+  "verifications": [
+    {
+      "id": "casamento_tipo_ato",
+      "label": "Conferir tipo do registro de casamento",
+      "rule": "tipo_ato",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "casamento_identificacao",
+      "label": "Conferir chave sintética de identificação",
+      "rule": "identificacao",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "casamento_unicidade",
+      "label": "Desambiguar candidatos de casamento",
+      "rule": "unicidade",
+      "required": true,
+      "condition": "sempre"
+    },
+    {
+      "id": "casamento_periodo",
+      "label": "Comparar ano do casamento",
+      "rule": "periodo",
+      "required": false,
+      "condition": "ano_informado"
+    }
+  ]
+}

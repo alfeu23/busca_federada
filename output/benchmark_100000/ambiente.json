@@ -1,0 +1,23 @@
+{
+  "database": "PostgreSQL local persistente do projeto (.local-pg)",
+  "database_host": "127.0.0.1",
+  "database_port": 55432,
+  "database_name": "postgres",
+  "postgresql_version": "14.24",
+  "python_version": "3.13",
+  "prioritizer": "rules",
+  "api": "http://127.0.0.1:8000",
+  "loaded_batch": "94b1fa4d2f079787",
+  "added_records": 100000,
+  "total_records": 101809,
+  "total_nodes": 60,
+  "final_node_configuration": {
+    "behavior": "normal",
+    "delay_ms": 2,
+    "count": 60
+  },
+  "unit_and_integration_tests": 54,
+  "test_result": "passed_without_skips",
+  "test_database": "isolated temporary PostgreSQL on port 55439",
+  "docker_used": false
+}

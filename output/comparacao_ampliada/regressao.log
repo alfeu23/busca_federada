@@ -1,0 +1,75 @@
+/private/tmp/ref05-validation/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_invalid_year_rejected_before_search (test_api_validation.InputContractTests.test_invalid_year_rejected_before_search) ... ok
+test_optional_year_accepts_omission_null_and_bounds (test_api_validation.InputContractTests.test_optional_year_accepts_omission_null_and_bounds) ... ok
+test_required_token_rejects_missing_null_blank_and_invalid (test_api_validation.InputContractTests.test_required_token_rejects_missing_null_blank_and_invalid) ... ok
+test_nearest_rank_and_expected_timeout (test_benchmark.BenchmarkTests.test_nearest_rank_and_expected_timeout) ... ok
+test_report_keeps_acts_and_budgets_separate (test_benchmark.BenchmarkTests.test_report_keeps_acts_and_budgets_separate) ... ok
+test_forgery_detected_only_by_external_evaluation (test_evaluation.EvaluationTests.test_forgery_detected_only_by_external_evaluation) ... ok
+test_location_without_confirmation (test_evaluation.EvaluationTests.test_location_without_confirmation) ... ok
+test_reference_reaches_target_after_budget (test_evaluation.EvaluationTests.test_reference_reaches_target_after_budget) ... ok
+test_unavailable_target_excluded_from_reachable (test_evaluation.EvaluationTests.test_unavailable_target_excluded_from_reachable) ... ok
+test_zero_denominators (test_evaluation.EvaluationTests.test_zero_denominators) ... ok
+test_cli_export_and_no_overwrite (test_fake_data.FakeDataTests.test_cli_export_and_no_overwrite) ... usage: fake_data [-h] [--records RECORDS] [--nodes NODES] [--seed SEED]
+                 [--missing-rate MISSING_RATE] [--homonym-rate HOMONYM_RATE]
+                 [--output OUTPUT] [--load-db]
+fake_data: error: Output already exists with different contents; choose another --output
+ok
+test_invalid_options (test_fake_data.FakeDataTests.test_invalid_options) ... ok
+test_missing_and_homonym_extremes (test_fake_data.FakeDataTests.test_missing_and_homonym_extremes) ... ok
+test_reproducible_schema_and_examples (test_fake_data.FakeDataTests.test_reproducible_schema_and_examples) ... ok
+test_append_idempotency_and_conflict_rollback (test_fake_data.FakeLoadTests.test_append_idempotency_and_conflict_rollback) ... ok
+test_all_act_routes (test_integration.IntegrationTests.test_all_act_routes) ... ok
+test_demonstration_tokens_and_budget_boundary (test_integration.IntegrationTests.test_demonstration_tokens_and_budget_boundary) ... ok
+test_interrupted_recovery (test_integration.IntegrationTests.test_interrupted_recovery) ... ok
+test_legacy_upgrade_preserves_history_and_node_settings (test_integration.IntegrationTests.test_legacy_upgrade_preserves_history_and_node_settings) ... ok
+test_node_failure_prevents_negative (test_integration.IntegrationTests.test_node_failure_prevents_negative) ... ok
+test_person_candidates_persist_without_names (test_integration.IntegrationTests.test_person_candidates_persist_without_names) ... ok
+test_seed_idempotent (test_integration.IntegrationTests.test_seed_idempotent) ... ok
+test_three_states_restart_and_redaction (test_integration.IntegrationTests.test_three_states_restart_and_redaction) ... ok
+test_timeout_is_inconclusive_and_no_token_in_logs (test_integration.IntegrationTests.test_timeout_is_inconclusive_and_no_token_in_logs) ... ok
+test_validation_not_found_and_safe_errors (test_integration.IntegrationTests.test_validation_not_found_and_safe_errors) ... ok
+test_metadata_order_and_no_exclusion (test_integration.PrioritizerTests.test_metadata_order_and_no_exclusion) ... ok
+test_candidates_never_confirm_and_do_not_stop_expansion (test_person.PersonTests.test_candidates_never_confirm_and_do_not_stop_expansion) ... ok
+test_contract (test_person.PersonTests.test_contract) ... ok
+test_matching (test_person.PersonTests.test_matching) ... ok
+test_no_candidate_is_not_absence (test_person.PersonTests.test_no_candidate_is_not_absence) ... ok
+test_routing_allowlist_ties_and_failures (test_person.PersonTests.test_routing_allowlist_ties_and_failures) ... ok
+test_death_found_does_not_hide_missing_temporal_evidence (test_presentation.PresentationTests.test_death_found_does_not_hide_missing_temporal_evidence) ... ok
+test_distinct_routes_and_legacy_preserved (test_presentation.PresentationTests.test_distinct_routes_and_legacy_preserved) ... ok
+test_invalid_rules_rejected (test_presentation.PresentationTests.test_invalid_rules_rejected) ... ok
+test_marriage_ambiguity (test_presentation.PresentationTests.test_marriage_ambiguity) ... ok
+test_person_temporal_and_region_divergence_and_privacy (test_presentation.PresentationTests.test_person_temporal_and_region_divergence_and_privacy) ... ok
+test_priority_explanations_do_not_expose_clues (test_presentation.PresentationTests.test_priority_explanations_do_not_expose_clues) ... ok
+test_reproducible_presentation (test_presentation.PresentationTests.test_reproducible_presentation) ... ok
+test_all_strategies_use_real_core_and_preserve_full_coverage (test_route_comparison.ComparisonCoreTests.test_all_strategies_use_real_core_and_preserve_full_coverage) ... Wrote 12 synthetic records and 9 examples to /var/folders/8n/7tmk32w90h3188xpjfrdgmth0000gn/T/tmpexza4r25/test.json
+Wrote 12 synthetic records and 9 examples to /var/folders/8n/7tmk32w90h3188xpjfrdgmth0000gn/T/tmpexza4r25/test.json
+20/21 alvos; 240 execuções
+Concluído: 21 alvos, 252 execuções, 0 violações, 0.2s.
+ok
+test_bootstrap_paired_strata (test_route_comparison.RouteComparisonTests.test_bootstrap_paired_strata) ... ok
+test_random_orders_are_permutations_and_repeatable (test_route_comparison.RouteComparisonTests.test_random_orders_are_permutations_and_repeatable) ... ok
+test_random_seeds_do_not_multiply_case_weight (test_route_comparison.RouteComparisonTests.test_random_seeds_do_not_multiply_case_weight) ... ok
+test_reserved_unique_and_reproducible_targets (test_route_comparison.RouteComparisonTests.test_reserved_unique_and_reproducible_targets) ... ok
+test_response_fixture_matches_production_without_truth_leak (test_route_comparison.RouteComparisonTests.test_response_fixture_matches_production_without_truth_leak) ... ok
+test_checklist_negative_inconclusive_unexecuted (test_routes.RouteTests.test_checklist_negative_inconclusive_unexecuted) ... ok
+test_concurrency_and_no_expansion_after_confirmation (test_routes.RouteTests.test_concurrency_and_no_expansion_after_confirmation) ... ok
+test_invalid_route_fields_steps_and_budget (test_routes.RouteTests.test_invalid_route_fields_steps_and_budget) ... ok
+test_minimized_payload_and_audit (test_routes.RouteTests.test_minimized_payload_and_audit) ... ok
+test_purpose_and_limits_before_contact (test_routes.RouteTests.test_purpose_and_limits_before_contact) ... ok
+test_route_version_regression (test_routes.RouteTests.test_route_version_regression) ... ok
+test_three_routes_and_failure_expansion (test_routes.RouteTests.test_three_routes_and_failure_expansion) ... ok
+test_authorization_and_duplicates (test_search.SearchTests.test_authorization_and_duplicates) ... ok
+test_budget_includes_failures_and_short_batch (test_search.SearchTests.test_budget_includes_failures_and_short_batch) ... ok
+test_candidate_does_not_confirm (test_search.SearchTests.test_candidate_does_not_confirm) ... ok
+test_confirmation_and_expansion (test_search.SearchTests.test_confirmation_and_expansion) ... ok
+test_empty_scope_and_exhaustion (test_search.SearchTests.test_empty_scope_and_exhaustion) ... ok
+test_failure_and_invalid_contract (test_search.SearchTests.test_failure_and_invalid_contract) ... ok
+test_missing_token (test_search.SearchTests.test_missing_token) ... ok
+test_timeout_and_deadline (test_search.SearchTests.test_timeout_and_deadline) ... ok
+test_wrong_act (test_search.SearchTests.test_wrong_act) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 3.533s
+
+OK

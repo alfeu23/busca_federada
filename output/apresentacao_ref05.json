@@ -1,0 +1,1300 @@
+[
+  {
+    "scenario": "nascimento_imediato",
+    "result": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "confirmed": [
+        {
+          "id": "REGISTRO-DEMO",
+          "act": "nascimento"
+        }
+      ],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "nascimento_imediato",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.008500000035382982,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 6
+        },
+        {
+          "type": "contact",
+          "query_id": "nascimento_imediato",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.1025410000465854,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 0.04420900006607553,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "nascimento_imediato",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.13604100001884945,
+          "node": "N-01",
+          "state": "candidatos",
+          "duration_ms": 0.022791999981564004,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 113
+        },
+        {
+          "type": "contact",
+          "query_id": "nascimento_imediato",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.15500000006340997,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.012792000006811577,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "nascimento_imediato",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.20349999999780266,
+          "state": "encontrado",
+          "reason": "correspondencia_suficiente",
+          "attempts": 3,
+          "budget": 6
+        }
+      ],
+      "route_version": "ref05-nascimento-v2",
+      "model_version": null,
+      "elapsed_ms": 0.2026660000638003,
+      "query_id": "nascimento_imediato",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref05-nascimento-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "correspondencia_suficiente"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "expansao_nao_executada"
+        },
+        {
+          "step": "nascimento_tipo_ato",
+          "label": "Conferir tipo do registro de nascimento",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Tipo do registro compatível.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Token sintético e ato correspondem; não comprova identidade civil.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_periodo",
+          "label": "Comparar ano do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_regiao",
+          "label": "Comparar região do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-01"
+          ]
+        }
+      ],
+      "route_complete": true,
+      "confirmed_sources": {
+        "REGISTRO-DEMO": [
+          "N-01"
+        ]
+      },
+      "candidate_sources": {},
+      "request_bytes": 333,
+      "response_bytes": 189
+    },
+    "summary": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "nodes": 3,
+      "avoided_nodes": 9,
+      "expansions": 0,
+      "route_complete": true
+    }
+  },
+  {
+    "scenario": "casamento_imediato",
+    "result": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "confirmed": [
+        {
+          "id": "REGISTRO-DEMO",
+          "act": "casamento"
+        }
+      ],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "casamento_imediato",
+          "route_version": "ref05-casamento-v2",
+          "policy_version": "ref05-casamento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.005332999990059761,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 6
+        },
+        {
+          "type": "contact",
+          "query_id": "casamento_imediato",
+          "route_version": "ref05-casamento-v2",
+          "policy_version": "ref05-casamento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.054124999905980076,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 0.01429200005986786,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "casamento_imediato",
+          "route_version": "ref05-casamento-v2",
+          "policy_version": "ref05-casamento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.07095799992384855,
+          "node": "N-01",
+          "state": "candidatos",
+          "duration_ms": 0.011916999937966466,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 112
+        },
+        {
+          "type": "contact",
+          "query_id": "casamento_imediato",
+          "route_version": "ref05-casamento-v2",
+          "policy_version": "ref05-casamento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.08945799993398396,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.014833000022917986,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "casamento_imediato",
+          "route_version": "ref05-casamento-v2",
+          "policy_version": "ref05-casamento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.14379199990344205,
+          "state": "encontrado",
+          "reason": "correspondencia_suficiente",
+          "attempts": 3,
+          "budget": 6
+        }
+      ],
+      "route_version": "ref05-casamento-v2",
+      "model_version": null,
+      "elapsed_ms": 0.14233299998522853,
+      "query_id": "casamento_imediato",
+      "purpose": "localizar_casamento_sintetico",
+      "policy_version": "ref05-casamento-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "correspondencia_suficiente"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "expansao_nao_executada"
+        },
+        {
+          "step": "casamento_tipo_ato",
+          "label": "Conferir tipo do registro de casamento",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Tipo do registro compatível.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "casamento_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Token sintético e ato correspondem; não comprova identidade civil.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "casamento_unicidade",
+          "label": "Desambiguar candidatos de casamento",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Um candidato no escopo consultado; não prova unicidade na federação.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "casamento_periodo",
+          "label": "Comparar ano do casamento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-01"
+          ]
+        }
+      ],
+      "route_complete": true,
+      "confirmed_sources": {
+        "REGISTRO-DEMO": [
+          "N-01"
+        ]
+      },
+      "candidate_sources": {},
+      "request_bytes": 324,
+      "response_bytes": 188
+    },
+    "summary": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "nodes": 3,
+      "avoided_nodes": 9,
+      "expansions": 0,
+      "route_complete": true
+    }
+  },
+  {
+    "scenario": "obito_com_pendencia",
+    "result": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "confirmed": [
+        {
+          "id": "REGISTRO-DEMO",
+          "act": "obito"
+        }
+      ],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "obito_com_pendencia",
+          "route_version": "ref05-obito-v2",
+          "policy_version": "ref05-obito-v2",
+          "model_version": null,
+          "elapsed_ms": 0.004332999992584519,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 6
+        },
+        {
+          "type": "contact",
+          "query_id": "obito_com_pendencia",
+          "route_version": "ref05-obito-v2",
+          "policy_version": "ref05-obito-v2",
+          "model_version": null,
+          "elapsed_ms": 0.06129099995177967,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 0.021333000063350482,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 101,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "obito_com_pendencia",
+          "route_version": "ref05-obito-v2",
+          "policy_version": "ref05-obito-v2",
+          "model_version": null,
+          "elapsed_ms": 0.08195800000976305,
+          "node": "N-01",
+          "state": "candidatos",
+          "duration_ms": 0.01366699996196985,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 101,
+          "response_bytes": 108
+        },
+        {
+          "type": "contact",
+          "query_id": "obito_com_pendencia",
+          "route_version": "ref05-obito-v2",
+          "policy_version": "ref05-obito-v2",
+          "model_version": null,
+          "elapsed_ms": 0.09550000004310277,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.008875000048647053,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 101,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "obito_com_pendencia",
+          "route_version": "ref05-obito-v2",
+          "policy_version": "ref05-obito-v2",
+          "model_version": null,
+          "elapsed_ms": 0.1348749999579013,
+          "state": "encontrado",
+          "reason": "correspondencia_suficiente",
+          "attempts": 3,
+          "budget": 6
+        }
+      ],
+      "route_version": "ref05-obito-v2",
+      "model_version": null,
+      "elapsed_ms": 0.13433300000542658,
+      "query_id": "obito_com_pendencia",
+      "purpose": "localizar_obito_sintetico",
+      "policy_version": "ref05-obito-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "correspondencia_suficiente"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "expansao_nao_executada"
+        },
+        {
+          "step": "obito_tipo_ato",
+          "label": "Conferir tipo do registro de obito",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Tipo do registro compatível.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "obito_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Token sintético e ato correspondem; não comprova identidade civil.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "obito_periodo",
+          "label": "Conferir ano do óbito",
+          "kind": "obrigatoria",
+          "state": "pendente",
+          "reason": "Informe a pista exigida pela rota para realizar esta verificação.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "obito_regiao",
+          "label": "Comparar região do óbito",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-01"
+          ]
+        }
+      ],
+      "route_complete": false,
+      "confirmed_sources": {
+        "REGISTRO-DEMO": [
+          "N-01"
+        ]
+      },
+      "candidate_sources": {},
+      "request_bytes": 303,
+      "response_bytes": 184
+    },
+    "summary": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "nodes": 3,
+      "avoided_nodes": 9,
+      "expansions": 0,
+      "route_complete": false
+    }
+  },
+  {
+    "scenario": "falha_e_expansao",
+    "result": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "confirmed": [
+        {
+          "id": "REGISTRO-DEMO",
+          "act": "nascimento"
+        }
+      ],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.002750000021478627,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 6
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.042667000002438726,
+          "node": "N-00",
+          "state": "indisponivel",
+          "duration_ms": 0.012416999993547506,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 37
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.05537499998808926,
+          "node": "N-01",
+          "state": "sem_resultado",
+          "duration_ms": 0.00820799994016852,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.06712499998684507,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.007999999979801942,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.10391700004674931,
+          "round": 2,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "falha_ou_resposta_parcial",
+            "resposta_vazia"
+          ],
+          "next_nodes": [
+            "N-03",
+            "N-04",
+            "N-05"
+          ],
+          "remaining_budget": 3,
+          "remaining_ms": 4999.896625000019
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.13670900000306574,
+          "node": "N-03",
+          "state": "sem_resultado",
+          "duration_ms": 0.008666999974593637,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.15437499996551196,
+          "node": "N-04",
+          "state": "candidatos",
+          "duration_ms": 0.01291599994601711,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 113
+        },
+        {
+          "type": "contact",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.16854199998306285,
+          "node": "N-05",
+          "state": "sem_resultado",
+          "duration_ms": 0.009292000072491646,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 108,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "falha_e_expansao",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.20529200003238657,
+          "state": "encontrado",
+          "reason": "correspondencia_suficiente",
+          "attempts": 6,
+          "budget": 6
+        }
+      ],
+      "route_version": "ref05-nascimento-v2",
+      "model_version": null,
+      "elapsed_ms": 0.20483399998738605,
+      "query_id": "falha_e_expansao",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref05-nascimento-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "correspondencia_suficiente"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "concluida",
+          "reason": "expansao_executada"
+        },
+        {
+          "step": "nascimento_tipo_ato",
+          "label": "Conferir tipo do registro de nascimento",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Tipo do registro compatível.",
+          "sources": [
+            "N-04"
+          ]
+        },
+        {
+          "step": "nascimento_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Token sintético e ato correspondem; não comprova identidade civil.",
+          "sources": [
+            "N-04"
+          ]
+        },
+        {
+          "step": "nascimento_periodo",
+          "label": "Comparar ano do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-04"
+          ]
+        },
+        {
+          "step": "nascimento_regiao",
+          "label": "Comparar região do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": [
+            "N-04"
+          ]
+        }
+      ],
+      "route_complete": true,
+      "confirmed_sources": {
+        "REGISTRO-DEMO": [
+          "N-04"
+        ]
+      },
+      "candidate_sources": {},
+      "request_bytes": 648,
+      "response_bytes": 302
+    },
+    "summary": {
+      "state": "encontrado",
+      "reason": "correspondencia_suficiente",
+      "nodes": 6,
+      "avoided_nodes": 6,
+      "expansions": 1,
+      "route_complete": true
+    }
+  },
+  {
+    "scenario": "limite_de_orcamento",
+    "result": {
+      "state": "inconclusivo",
+      "reason": "orcamento_esgotado",
+      "confirmed": [],
+      "candidates": [],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "limite_de_orcamento",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.002957999981845205,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 3
+        },
+        {
+          "type": "contact",
+          "query_id": "limite_de_orcamento",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.03862500000195723,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 0.011291999953755294,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "limite_de_orcamento",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.0505409999504991,
+          "node": "N-01",
+          "state": "sem_resultado",
+          "duration_ms": 0.007792000019435363,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "limite_de_orcamento",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.060665999967568496,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.006499999926745659,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "token",
+            "purpose"
+          ],
+          "request_bytes": 111,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "limite_de_orcamento",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.09483299993462424,
+          "state": "inconclusivo",
+          "reason": "orcamento_esgotado",
+          "attempts": 3,
+          "budget": 3
+        }
+      ],
+      "route_version": "ref05-nascimento-v2",
+      "model_version": null,
+      "elapsed_ms": 0.09441599991077965,
+      "query_id": "limite_de_orcamento",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref05-nascimento-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "inconclusiva",
+          "reason": "orcamento_esgotado"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "nao_executada",
+          "reason": "sem_candidatos"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "expansao_nao_executada"
+        },
+        {
+          "step": "nascimento_tipo_ato",
+          "label": "Conferir tipo do registro de nascimento",
+          "kind": "obrigatoria",
+          "state": "pendente",
+          "reason": "Não há registro recuperado para verificar.",
+          "sources": []
+        },
+        {
+          "step": "nascimento_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "pendente",
+          "reason": "Os candidatos exigem confirmação independente de identidade.",
+          "sources": []
+        },
+        {
+          "step": "nascimento_periodo",
+          "label": "Comparar ano do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": []
+        },
+        {
+          "step": "nascimento_regiao",
+          "label": "Comparar região do nascimento",
+          "kind": "condicional",
+          "state": "nao_executada",
+          "reason": "A pista necessária não foi informada.",
+          "sources": []
+        }
+      ],
+      "route_complete": false,
+      "confirmed_sources": {},
+      "candidate_sources": {},
+      "request_bytes": 333,
+      "response_bytes": 114
+    },
+    "summary": {
+      "state": "inconclusivo",
+      "reason": "orcamento_esgotado",
+      "nodes": 3,
+      "avoided_nodes": 9,
+      "expansions": 0,
+      "route_complete": false
+    }
+  },
+  {
+    "scenario": "pessoa_com_divergencia",
+    "result": {
+      "state": "inconclusivo",
+      "reason": "orcamento_esgotado",
+      "confirmed": [],
+      "candidates": [
+        {
+          "id": "REGISTRO-DEMO",
+          "act": "nascimento"
+        }
+      ],
+      "contacted": [
+        "N-00",
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05"
+      ],
+      "events": [
+        {
+          "type": "start",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.0037080000083733466,
+          "reason": "primeira_rodada",
+          "eligible_count": 12,
+          "budget": 6
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.04270800002359465,
+          "node": "N-00",
+          "state": "sem_resultado",
+          "duration_ms": 0.013416999991022749,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.05912500000704313,
+          "node": "N-01",
+          "state": "candidatos",
+          "duration_ms": 0.011624999956438842,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 119
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.07175000007464405,
+          "node": "N-02",
+          "state": "sem_resultado",
+          "duration_ms": 0.008167000032699434,
+          "round": 1,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 38
+        },
+        {
+          "type": "expansion",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.10650000001533044,
+          "round": 2,
+          "reason": "evidencia_insuficiente_com_limites",
+          "evidence_reasons": [
+            "candidatos_nao_confirmados",
+            "resposta_vazia",
+            "sem_chave_inequivoca"
+          ],
+          "next_nodes": [
+            "N-03",
+            "N-04",
+            "N-05"
+          ],
+          "remaining_budget": 3,
+          "remaining_ms": 4999.893957999916
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.13920800006417267,
+          "node": "N-03",
+          "state": "sem_resultado",
+          "duration_ms": 0.009083000009013631,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.2716250000958098,
+          "node": "N-04",
+          "state": "sem_resultado",
+          "duration_ms": 0.12720799998078292,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 38
+        },
+        {
+          "type": "contact",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.2858750000314103,
+          "node": "N-05",
+          "state": "sem_resultado",
+          "duration_ms": 0.00933300009364757,
+          "round": 2,
+          "reason": "consulta_na_ordem_priorizada",
+          "request_fields": [
+            "id",
+            "act",
+            "purpose",
+            "person"
+          ],
+          "request_bytes": 157,
+          "response_bytes": 38
+        },
+        {
+          "type": "termination",
+          "query_id": "pessoa_com_divergencia",
+          "route_version": "ref05-nascimento-v2",
+          "policy_version": "ref05-nascimento-v2",
+          "model_version": null,
+          "elapsed_ms": 0.32066700009636406,
+          "state": "inconclusivo",
+          "reason": "orcamento_esgotado",
+          "attempts": 6,
+          "budget": 6
+        }
+      ],
+      "route_version": "ref05-nascimento-v2",
+      "model_version": null,
+      "elapsed_ms": 0.3202920000831,
+      "query_id": "pessoa_com_divergencia",
+      "purpose": "localizar_nascimento_sintetico",
+      "policy_version": "ref05-nascimento-v2",
+      "checklist": [
+        {
+          "step": "localizar_registro",
+          "kind": "obrigatoria",
+          "state": "inconclusiva",
+          "reason": "orcamento_esgotado"
+        },
+        {
+          "step": "resumir_candidatos",
+          "kind": "opcional",
+          "state": "concluida",
+          "reason": "candidatos_preservados"
+        },
+        {
+          "step": "expandir_busca",
+          "kind": "condicional",
+          "state": "concluida",
+          "reason": "expansao_executada"
+        },
+        {
+          "step": "nascimento_tipo_ato",
+          "label": "Conferir tipo do registro de nascimento",
+          "kind": "obrigatoria",
+          "state": "concluida",
+          "reason": "Tipo do registro compatível.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_identificacao",
+          "label": "Conferir chave sintética de identificação",
+          "kind": "obrigatoria",
+          "state": "pendente",
+          "reason": "Os candidatos exigem confirmação independente de identidade.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_periodo",
+          "label": "Comparar ano do nascimento",
+          "kind": "condicional",
+          "state": "divergente",
+          "reason": "Há candidatos com pista divergente.",
+          "sources": [
+            "N-01"
+          ]
+        },
+        {
+          "step": "nascimento_regiao",
+          "label": "Comparar região do nascimento",
+          "kind": "condicional",
+          "state": "divergente",
+          "reason": "Há candidatos com pista divergente.",
+          "sources": [
+            "N-01"
+          ]
+        }
+      ],
+      "route_complete": false,
+      "confirmed_sources": {},
+      "candidate_sources": {
+        "REGISTRO-DEMO": [
+          "N-01"
+        ]
+      },
+      "request_bytes": 942,
+      "response_bytes": 309
+    },
+    "summary": {
+      "state": "inconclusivo",
+      "reason": "orcamento_esgotado",
+      "nodes": 6,
+      "avoided_nodes": 6,
+      "expansions": 1,
+      "route_complete": false
+    }
+  }
+]

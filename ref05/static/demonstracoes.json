@@ -1,0 +1,11 @@
+[
+  {"label":"Nascimento · primeira rodada", "act":"nascimento", "token":"DEMO-NASC-001", "node_id":"N-00", "budget_fraction":0.25, "expected_round":1},
+  {"label":"Casamento · primeira rodada", "act":"casamento", "token":"DEMO-CASA-001", "node_id":"N-01", "budget_fraction":0.25, "expected_round":1},
+  {"label":"Óbito · primeira rodada", "act":"obito", "token":"DEMO-OBIT-001", "node_id":"N-02", "budget_fraction":0.25, "expected_round":1},
+  {"label":"Nascimento · após expansão", "act":"nascimento", "token":"DEMO-NASC-002", "node_id":"N-18", "budget_fraction":0.5, "expected_round":7},
+  {"label":"Casamento · após expansão", "act":"casamento", "token":"DEMO-CASA-002", "node_id":"N-19", "budget_fraction":0.5, "expected_round":7},
+  {"label":"Óbito · após expansão", "act":"obito", "token":"DEMO-OBIT-002", "node_id":"N-20", "budget_fraction":0.5, "expected_round":7},
+  {"label":"Nascimento · localização tardia", "act":"nascimento", "token":"DEMO-NASC-003", "node_id":"N-54", "budget_fraction":1.0, "expected_round":19},
+  {"label":"Casamento · localização tardia", "act":"casamento", "token":"DEMO-CASA-003", "node_id":"N-55", "budget_fraction":1.0, "expected_round":19},
+  {"label":"Óbito · localização tardia", "act":"obito", "token":"DEMO-OBIT-003", "node_id":"N-56", "budget_fraction":1.0, "expected_round":19}
+]

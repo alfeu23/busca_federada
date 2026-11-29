@@ -1,0 +1,61 @@
+{
+  "metrics": [
+    {
+      "budget": 0.25,
+      "token_found": 9,
+      "token_executions": 27,
+      "token_rate": 0.3333333333333333,
+      "target_found": 42,
+      "target_executions": 60,
+      "target_retrieval": 0.7,
+      "target_top1": 0.7,
+      "candidate_recall_macro": 0.40808958859612277,
+      "person_positive_cases": 24,
+      "person_any_match_rate": 0.8333333333333334,
+      "person_full_recall_rate": 0.08333333333333333
+    },
+    {
+      "budget": 0.5,
+      "token_found": 18,
+      "token_executions": 27,
+      "token_rate": 0.6666666666666666,
+      "target_found": 51,
+      "target_executions": 60,
+      "target_retrieval": 0.85,
+      "target_top1": 0.8,
+      "candidate_recall_macro": 0.7085146132034975,
+      "person_positive_cases": 24,
+      "person_any_match_rate": 0.9583333333333334,
+      "person_full_recall_rate": 0.25
+    },
+    {
+      "budget": 0.75,
+      "token_found": 18,
+      "token_executions": 27,
+      "token_rate": 0.6666666666666666,
+      "target_found": 57,
+      "target_executions": 60,
+      "target_retrieval": 0.95,
+      "target_top1": 0.85,
+      "candidate_recall_macro": 0.9151991575600376,
+      "person_positive_cases": 24,
+      "person_any_match_rate": 1,
+      "person_full_recall_rate": 0.5416666666666666
+    },
+    {
+      "budget": 1.0,
+      "token_found": 27,
+      "token_executions": 27,
+      "token_rate": 1,
+      "target_found": 60,
+      "target_executions": 60,
+      "target_retrieval": 1.0,
+      "target_top1": 0.85,
+      "candidate_recall_macro": 1.0,
+      "person_positive_cases": 24,
+      "person_any_match_rate": 1,
+      "person_full_recall_rate": 1
+    }
+  ],
+  "note": "Token: nove casos. Alvo conhecido: 20 casos positivos do lote. Recall de candidatos: 24 casos positivos de pessoa. Três repetições por caso; repetições não são casos independentes. Top1 é ranking, não confirmação de identidade."
+}
