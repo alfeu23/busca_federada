@@ -1,67 +1,76 @@
 # Busca Federada Inteligente por Tipo de Ato — REF-05
 
-A base local atual contém **1.101.809 registros**, após a carga adicional de um milhão. Veja a [reavaliação com a base ampliada](output/avaliacao_1000000/README.md). Os relatórios de 101.809 registros foram preservados como referência histórica.
+Trabalho acadêmico de busca federada de registros sintéticos de nascimento, casamento e óbito. A versão apresentada na entrega final utiliza **108 mil registros**. A aplicação reúne interface de consulta, API em FastAPI, persistência em PostgreSQL, priorização de fontes, busca progressiva e histórico das execuções.
 
-O [relatório explicado de desenvolvimento e resultados](docs/relatorio_desenvolvimento/README.md)
-reúne nove capítulos sobre a implementação, os experimentos, a recuperação de registros,
-as limitações de identificação e o atendimento à REF-05.
+O objetivo é localizar candidatos consultando fontes em rodadas, com orçamento limitado e explicação das decisões. A federação é simulada localmente; os dados são exclusivamente sintéticos.
 
-PoC local de consulta de nascimento, casamento e óbito, com interface, FastAPI, PostgreSQL, busca progressiva, priorização por regras e auditoria. Utiliza exclusivamente dados sintéticos. Não conectar a cadastros reais.
+## Funcionalidades da entrega
 
+- Consulta por nome completo ou parcial, tipo de ato e pistas opcionais de ano e localidade.
+- Rotas declarativas específicas para nascimento, casamento e óbito.
+- Priorização dos nós por regras, com integração opcional ao Jev.
+- Expansão progressiva da busca, com limites de orçamento, concorrência e tempo.
+- Exibição de candidatos, fontes consultadas, verificações, pendências e motivos de prioridade.
+- Contas locais, sessões autenticadas e permissões por estado, região e cidade.
+- Recuperação de resultados persistidos pelo identificador da execução.
 
-## Entrega atual para apresentação
+A interface atual utiliza somente dados da pessoa. O campo de busca por identificador sintético (`token`) foi retirado da interface e é rejeitado pela API. Referências a esse modo nos relatórios e nas ferramentas de experimentação correspondem a etapas anteriores do projeto.
 
-O recorte é **rotas declarativas por ato e busca minimizada com orçamento e explicação**.
-A API usa rotas v2 em `ref05/routes/apresentacao`; as rotas v1 são preservadas para
-regressão. Nascimento compara ano e região quando informados; casamento exige
-verificação de ambiguidade; óbito exige evidência temporal, registrando pendência
-quando indisponível. Todas verificam tipo e identificação sintética. As regras são
-de demonstração acadêmica e não representam exigências legais de registro civil.
+## Base de dados da apresentação
 
-A interface apresenta checklist, pendências, fontes, expansões e motivos de prioridade.
-**Encontrado** significa correspondência de token/ato. **Rota completa** significa
-que as verificações obrigatórias também foram concluídas. Nome parcial nunca
-confirma identidade. Uma rota pode localizar um registro e manter pendências.
+A referência para esta entrega é a versão demonstrada com **108 mil registros sintéticos**. A carga inicial do projeto cria 1.809 registros, distribuídos entre 60 nós e seis cidades; os lotes adicionais ampliam essa base. Portanto, iniciar um banco vazio não reproduz automaticamente o volume utilizado na apresentação.
 
-Demonstração reproduzível sem PostgreSQL ou provedor:
+Os relatórios experimentais preservam as contagens das respectivas execuções. Há avaliações anteriores com 101.809 registros e uma avaliação posterior com 1.101.809 registros. Esses volumes não devem ser confundidos com os 108 mil registros da versão apresentada, nem seus resultados atribuídos diretamente a ela.
 
-```sh
-python -m ref05.presentation
-```
+## Execução com Docker
 
-Com Node.js disponível, execute também `node scripts/check_presentation_ui.cjs` para verificar a renderização estrutural.
-
-Gera `output/apresentacao_ref05.json` com seis cenários, incluindo falha inicial,
-expansão explicada, orçamento insuficiente e pistas divergentes. Consulte o
-[roteiro atualizado](docs/apresentacao_ref05.md).
-
-As denominações REF-06 e REF-07 abaixo identificam etapas históricas de evolução.
-O catálogo v2 é o padrão atual da aplicação. Jev é opcional; o padrão é regras.
-A prioridade é calculada antes das rodadas; atualização probabilística e calibração
-permanecem extensões de pesquisa. Não se alega probabilidade aprendida ou ganho garantido.
-
-## Iniciar tudo com Docker
-
-Inicie o Docker Desktop e execute na raiz do projeto:
+Com o Docker ativo e o Compose disponível, execute na raiz do projeto. Na primeira execução, copie o arquivo de configuração:
 
 ```sh
-./scripts/docker.sh
+cp .env.example .env
 ```
 
-Abra <http://127.0.0.1:8000>. O script cria `.env` com senha aleatória caso o arquivo não exista, constrói a imagem da aplicação e inicia PostgreSQL e FastAPI. A aplicação aplica migrações e carrega os dados sintéticos automaticamente antes de servir a interface. Não é necessário instalar Python no host. Um `.env` existente é preservado e precisa conter `POSTGRES_PASSWORD`.
+Edite `.env` e defina uma senha em `POSTGRES_PASSWORD`. Se o arquivo já existir, mantenha-o e preserve a senha usada pelo banco. Em seguida, inicie os serviços:
 
 ```sh
-./scripts/docker.sh logs     # Acompanhar logs; Ctrl+C sai da visualização
-./scripts/docker.sh status   # Verificar serviços
-./scripts/docker.sh restart  # Reiniciar preservando os dados
-./scripts/docker.sh down     # Parar serviços, preservando o volume do banco
+docker compose up --build -d --wait --wait-timeout 180
 ```
 
-A interface e o banco são publicados apenas em `127.0.0.1`, nas portas 8000 e 5432. Essas portas precisam estar livres. Mantenha a senha do `.env` ao reutilizar o volume existente. A configuração `DATABASE_URL` do host não é usada pelo contêiner: ele monta a conexão interna com o serviço `db` e codifica a senha corretamente. Execute novamente `./scripts/docker.sh up` após alterar o código para reconstruir a imagem.
+O Compose constrói a aplicação e inicia o PostgreSQL. Na inicialização, a aplicação aplica as migrações e carrega a base sintética inicial. A conexão interna com o banco utiliza `POSTGRES_PASSWORD`; `DATABASE_URL` do `.env` é necessária apenas para execução com Python local.
 
-## Iniciar com Python no host
+Para criar a conta administrativa, execute o comando abaixo, substituindo a senha de exemplo. As credenciais são informadas apenas para essa execução:
 
-Requisitos: Python 3.11 ou superior, Docker com Compose e serviço Docker ativo. A implementação foi verificada com Python 3.14 e PostgreSQL local. Execute os comandos na raiz do projeto.
+```sh
+docker compose exec -e ADMIN_USERNAME=administrador -e ADMIN_PASSWORD='substitua-por-uma-senha-local' app python -c '
+import os
+import runpy
+from sqlalchemy import URL
+os.environ["DATABASE_URL"] = URL.create(
+    "postgresql+psycopg",
+    username=os.environ["POSTGRES_USER"],
+    password=os.environ["POSTGRES_PASSWORD"],
+    host="db",
+    database=os.environ["POSTGRES_DB"],
+).render_as_string(hide_password=False)
+runpy.run_module("ref05.accounts", run_name="__main__")
+'
+```
+
+Abra <http://127.0.0.1:8000/login.html> e entre com a conta criada. O comando de criação é idempotente: uma conta existente não tem a senha alterada.
+
+```sh
+docker compose logs -f --tail=100  # Acompanhar os registros de execução
+docker compose ps                  # Verificar os serviços
+docker compose restart app         # Reiniciar a aplicação preservando os dados
+docker compose down                # Parar preservando o volume do banco
+docker compose up --build -d --wait --wait-timeout 180  # Reconstruir após alterações
+```
+
+A interface e o banco são publicados em `127.0.0.1`, nas portas 8000 e 5432. Mantenha a senha do `.env` ao reutilizar o volume `pgdata`. O comando `docker compose down -v` remove esse volume e seus dados.
+
+## Execução com Python local
+
+Requisitos: Python 3.11 ou superior e PostgreSQL disponível. Para iniciar apenas o banco pelo Compose, mantenha também o Docker ativo.
 
 ```sh
 python3 -m venv .venv
@@ -70,9 +79,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-`requirements.lock` registra também as versões transitivas usadas na verificação. Para reproduzir esse ambiente, use `pip install -r requirements.lock` no lugar da instalação acima.
-
-Edite `.env`, escolhendo uma senha local e usando o mesmo valor em `POSTGRES_PASSWORD` e `DATABASE_URL`. Se a senha contiver caracteres especiais, codifique-os na URL. O arquivo não é versionado. Carregue as variáveis na sessão do terminal:
+Edite `.env` e configure `POSTGRES_PASSWORD` e `DATABASE_URL` com a mesma senha. Caracteres especiais na senha precisam ser codificados na URL. Para reproduzir as versões das dependências registradas no projeto, substitua a instalação por `pip install -r requirements.lock`.
 
 ```sh
 set -a
@@ -81,134 +88,73 @@ set +a
 docker compose up -d --wait db
 alembic upgrade head
 python -m ref05.seed --seed 42
+export ADMIN_USERNAME=administrador
+export ADMIN_PASSWORD='substitua-por-uma-senha-local'
+python -m ref05.accounts
 uvicorn ref05.api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Abra <http://127.0.0.1:8000>. A API funciona com **uma instância e um worker**; não usar `--workers` nem réplicas. Na inicialização, consultas abandonadas em andamento são marcadas como inconclusivas. Não há retomada automática. Reinícios normais preservam resultados, métricas e auditoria no banco.
+Abra <http://127.0.0.1:8000/login.html>. A aplicação deve operar com uma única instância e um único processo de atendimento. Reinícios preservam resultados, métricas e histórico; consultas abandonadas em andamento são marcadas como inconclusivas, sem retomada automática.
 
-Nesta alternativa, o comando Compose inicia somente o banco; a API roda no ambiente Python do host. Se o `.env` foi criado pelo script Docker, acrescente `DATABASE_URL` conforme `.env.example`, usando a senha já existente. O volume `pgdata` preserva os dados. `docker compose down` preserva esse volume; a opção `-v` o remove e deve ser evitada se quiser manter o histórico. Alternativamente, aponte `DATABASE_URL` para um PostgreSQL existente e execute migração e carga.
+A carga com a mesma semente não duplica registros. Bancos existentes são atualizados preservando o histórico e as configurações dos nós. Uma semente diferente exige banco vazio.
 
-A carga cria 60 nós, seis regiões e 1.809 registros (603 por ato), com distribuição desigual. Bancos da versão anterior são atualizados sem apagar registros ou histórico; configurações existentes dos nós são preservadas. Repetir a mesma semente não altera dados nem duplica registros. Uma semente diferente exige banco vazio; a carga não apaga histórico.
+## Contas e permissões
 
-## Demonstração pela interface
+A conta administrativa acessa `/admin.html`, onde pode criar, editar e excluir contas comuns. Cada conta possui um estado de origem e permissões de região ou cidade; a permissão de uma região inclui suas cidades. Usuários comuns ficam restritos ao estado e às localidades autorizadas. Administradores podem consultar todos os estados.
 
-Quando uma busca recupera candidatos sem confirmar identidade, a interface destaca
-**Candidatos encontrados** e informa a quantidade. A situação da execução continua
-visível separadamente como **Inconclusivo**, com orçamento, prazo ou pendências.
-Isso distingue recuperação de candidatos de confirmação de identidade; o contrato
-HTTP e os estados persistidos permanecem os mesmos.
+A exclusão de uma conta comum exige confirmação na interface, revoga suas sessões e preserva o histórico das consultas. Contas administrativas são protegidas contra exclusão. Em uma instalação com HTTPS, configure `COOKIE_SECURE=1` no ambiente da aplicação.
 
+## Consulta pela interface
 
-Escolha um item em **Exemplo para demonstração** para preencher um dos nove tokens conhecidos. Veja o [roteiro completo, com nós e resultados esperados](docs/demonstracao.md). Execute `./scripts/docker.sh up` para reconstruir a aplicação e carregar a expansão automaticamente.
+1. Entre com uma conta autorizada e abra a interface de consulta.
+2. Escolha nascimento, casamento ou óbito.
+3. Informe o nome completo ou parcial. Se disponíveis, acrescente ano e localidade.
+4. Defina o orçamento e execute a busca.
+5. Examine candidatos, fontes, verificações e pendências. Guarde o identificador para recuperar a execução posteriormente.
 
-Selecione nascimento e mantenha a finalidade preenchida automaticamente:
+O nome deve conter entre 2 e 128 caracteres. O ano é opcional e aceita inteiros entre 2000 e 2026. A comparação de nomes ignora diferenças entre maiúsculas, minúsculas e acentos; todos os fragmentos informados devem aparecer no nome do registro. Não há correção automática de erros de digitação.
 
-| Token | Orçamento | Resultado esperado |
-|---|---|---|
-| `SYN-0000` | 50% | Encontrado; registro `REC-0000` em `N-00`. |
-| `ABSENT` | 25% | Inconclusivo por orçamento esgotado. |
-| `ABSENT` | 100% | Não encontrado no escopo, se todos os nós estiverem normais. |
-| Vazio | Qualquer | Entrada rejeitada: o token é obrigatório. |
+Ano e localidade auxiliam a priorização e a comparação das evidências. O escopo autorizado limita as fontes que podem ser consultadas. Um candidato recuperado não confirma identidade: buscas por pessoa permanecem **inconclusivas**, mesmo quando encontram candidatos. Ausência de candidatos também não comprova ausência da pessoa.
 
-Copie o UUID exibido, reinicie a aplicação e use “Recuperar execução”. O resultado é lido do banco; a consulta não é refeita. Região e ano são pistas opcionais para ordenação, e não filtros que excluem nós. O ano aceita valores inteiros entre 2000 e 2026; deixe-o vazio quando não souber. O token é obrigatório no formulário e na API (ausente, nulo ou vazio retorna `422`).
+As rotas verificam tipo de ato e identificação sintética. Nascimento compara ano e região quando informados; casamento verifica ambiguidade; óbito exige evidência temporal e registra pendência quando ela não está disponível. São regras de demonstração acadêmica, sem equivalência com exigências legais de registro civil.
 
-Para simular falhas persistidas:
+## Contrato da API
 
-```sh
-python -m ref05.nodes N-00 --behavior indisponivel
-# ABSENT com 100% passa a ser inconclusivo por falhas.
-python -m ref05.nodes N-00 --delay-ms 1000
-# O atraso ultrapassa o timeout por nó (800 ms).
-python -m ref05.nodes N-00 --behavior normal --delay-ms 2
-```
+As operações autenticadas utilizam a sessão obtida em `POST /auth/login`, com os campos `username` e `password`. Operações que alteram estado exigem o cabeçalho `X-Requested-With: BuscaFederada`.
 
-A CLI é uma ferramenta local de operador com acesso ao banco; não representa autorização de usuário final.
-
-## Contrato HTTP
-
-- `POST /consultas`: retorna `201`, cabeçalho `Location`, UUID, parâmetros não secretos, política efetiva, nós elegíveis/ordenados e resultado. Recebe `act`, `purpose`, `token` obrigatório, `region` opcional (`R1` a `R6`), `year` opcional (2000–2026) e `budget_fraction` (0 < valor ≤ 1, padrão 0,5).
-- `GET /consultas/{uuid}`: recupera o envelope persistido; `404` se inexistente. Durante execução, `status=em_andamento` e `result=null`.
-- `GET /nos`: cadastro e configuração dos nós simulados, sem registros ou tokens.
-- `GET /openapi.json`: contrato gerado pela aplicação. A interface Swagger externa foi desabilitada para manter a página sem dependências externas.
+| Operação | Descrição |
+|---|---|
+| `POST /consultas` | Executa e persiste uma consulta; retorna `201`, identificador e cabeçalho `Location`. |
+| `GET /consultas/{uuid}` | Recupera uma execução acessível ao usuário; retorna `404` se indisponível. |
+| `GET /nos` | Lista os nós permitidos, sem expor registros ou identificadores sintéticos. |
+| `GET /places` | Fornece os identificadores das localidades disponíveis. |
+| `GET /auth/me` | Retorna os dados da conta autenticada. |
+| `POST /auth/logout` | Encerra a sessão. |
+| `GET /health` | Verifica publicamente a disponibilidade da aplicação. |
+| `GET /openapi.json` | Disponibiliza a especificação da API. |
 
 Exemplo de corpo de consulta:
 
 ```json
-{"act":"nascimento","purpose":"localizar_nascimento_sintetico","token":"SYN-0000","region":null,"year":null,"budget_fraction":0.5}
+{
+  "act": "nascimento",
+  "person": {
+    "name": "Ana Sintético",
+    "year": 2000
+  },
+  "budget_fraction": 0.5
+}
 ```
 
-Finalidades: `localizar_nascimento_sintetico`, `localizar_casamento_sintetico` e `localizar_obito_sintetico`. Entradas inválidas retornam `422` sem ecoar os valores enviados. Falhas de acesso/persistência retornam `503`. Falhas em nós são evidência de busca e podem produzir resultado inconclusivo com `201`; não são confundidas com falha HTTP. Erros inesperados da API retornam `500` sanitizado.
+`person.name` é obrigatório; `person.year` e `person.region` são opcionais. Use os identificadores de `GET /places` para localidades. O campo opcional `scope_place_id` restringe a consulta a uma localidade autorizada; sua ausência utiliza todas as cidades permitidas. A finalidade é determinada automaticamente pelo ato. O campo legado `purpose` continua aceito quando corresponde ao ato.
 
-`metrics.elapsed_ms` mede o orquestrador, incluindo acesso aos registros pelos nós, mas não todo o POST nem a gravação final. Os bytes são volume lógico JSON, sem cabeçalhos HTTP/TCP. O orçamento conta tentativas, inclusive erros e timeouts. A rodada corrente termina antes de confirmar a parada; não se abrem novas rodadas após confirmação.
+O orçamento aceita valores maiores que zero e até 1, com padrão 0,5. As rotas atuais usam lote de três nós, concorrência quatro, prazo de 5.000 ms e limite de 800 ms por nó. Tentativas com erros ou tempo esgotado também consomem orçamento. A rodada corrente termina antes da parada, sem abertura de novas rodadas após sua confirmação.
 
-As rotas REF-05 originais continuam com teto de 50%. A aplicação usa a versão explícita `ref05-{ato}-v2`, com teto de 100% e padrão de execução de 50%, lote 3, concorrência 4, prazo 5000 ms e timeout de nó 800 ms. O cliente só pode reduzir o teto. A interface não recebe limites arbitrários ou nomes de modelos.
+Entradas inválidas retornam `422`; falhas de acesso ou persistência no banco retornam `503`. Falhas de fontes são registradas como evidência da busca e podem produzir resultado inconclusivo com resposta `201`.
 
-## Testes e experimentos
+## Priorização e integração opcional com Jev
 
-Testes existentes, priorização e integração:
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-Sem `TEST_DATABASE_URL`, os testes de integração são explicitamente ignorados. Para executá-los, crie um banco de teste vazio, aplique as migrações nele e configure a URL. Não use um banco com dados de trabalho: os testes criam histórico e alteram temporariamente a configuração de um nó.
-
-```sh
-DATABASE_URL="$TEST_DATABASE_URL" alembic upgrade head
-python -m unittest discover -s tests -v
-python -m ref05.experiments --output output
-```
-
-O cenário experimental sem token continua disponível no núcleo para avaliar evidência insuficiente; a API pública exige token para novas consultas. O avaliador não exige banco: usa respostas simuladas com 16 famílias de cenários, três atos, três sementes e quatro orçamentos, comparando ordem fixa e regras com referência exaustiva. Gera JSON, CSV e [tabela de resultados](output/resultados_preliminares.md). Essa medição funcional é separada do teste integrado com 1.809 registros persistidos; não representa benchmark de rede ou banco.
-
-Verificação HTTP real, com a aplicação em execução:
-
-```sh
-python scripts/smoke_http.py
-# Pare a API (Ctrl+C), reinicie o banco preservando o volume:
-docker compose restart db
-# Inicie novamente a API com o comando da seção inicial; em outro terminal:
-python scripts/smoke_http.py --verify
-```
-
-O script salva resultados sanitizados e compara os três envelopes completos após o reinício. Não repita a primeira etapa se quiser verificar os mesmos UUIDs.
-
-## Arquitetura, estado e próximos passos
-
-Veja [arquitetura e controles](docs/arquitetura.md), [problemas e evidências](docs/verificacao.md) e [resultados preliminares](output/resultados_preliminares.md).
-
-O priorizador por regras está implementado e versionado. Modelo probabilístico calibrado, nós HTTP distribuídos, autenticação e autorização por usuário permanecem pendentes; a priorização opcional por Jev está descrita abaixo. A igualdade do token não prova autenticidade: o cenário adversarial demonstra confirmações incorretas. O sistema é uma simulação local, não um serviço de certidões.
-
-## Busca por pessoa e priorização Jev (REF-07)
-
-A interface agora inicia no modo **Dados parciais da pessoa**. Os exemplos de pessoa
-incluem nomes parciais, acentos, homônimos, pistas conflitantes e ausência de candidatos.
-O modo de token e seus exemplos continuam disponíveis. As descrições anteriores de
-"token obrigatório" se aplicam somente ao modo legado.
-
-```json
-{"act":"nascimento","purpose":"localizar_nascimento_sintetico","person":{"name":"Ana 00","year":2000,"region":"R1"},"budget_fraction":1}
-```
-
-Informe exatamente um de `token` ou `person`. Em `person`, `name` é obrigatório
-(2–128 caracteres); `year` (ano aproximado do ato, 2000–2026) e `region` (R1–R6)
-são opcionais. Não envie pistas também no nível superior nesse modo. Campos extras
-são rejeitados. Nome é comparado localmente, sem distinguir caixa ou acentos;
-todos os fragmentos informados precisam aparecer no nome do registro. Não há
-correção de erros de digitação. Ordenação: nome exato, proximidade do ano, região,
-ID. Ano e região não excluem registros. Resultados são sempre candidatos não
-confirmados e o estado permanece `inconclusivo`, mesmo após consultar todos os nós.
-Ausência de candidatos não comprova ausência da pessoa. Candidatos não interrompem
-as rodadas; orçamento, falhas e prazo continuam explícitos.
-
-A migração `0002` acrescenta campos sintéticos sem alterar histórico. Execute
-`alembic upgrade head` e `python -m ref05.seed --seed 42`, ou reconstrua com
-`./scripts/docker.sh up`. A carga v4 preenche deterministicamente campos novos
-em bancos v2/v3, preservando tokens, IDs e configurações dos nós. Nenhum cadastro
-real deve ser conectado.
-
-O padrão continua sendo regras. Para habilitar Jev, configure no ambiente (ou no
-`.env` utilizado pelo Compose):
+A ordenação por regras é o padrão e ocorre antes das rodadas. Para habilitar Jev, configure no ambiente da aplicação:
 
 ```sh
 SEARCH_PRIORITIZER=jev
@@ -216,158 +162,93 @@ TYPESAFE_API_KEY=sua-chave
 JEV_MODEL=jev-latest
 ```
 
-A chave fica somente no servidor. O adaptador chama diretamente
-`https://api.typesafe.ai/v1/systemone`: envia ato, pistas de ano/região e cobertura
-dos nós, com uma pergunta Score por nó. **Nunca envia nomes, tokens, registros ou
-UUIDs de consulta.** Jev apenas ordena nós; não exclui nós nem confirma identidade.
-O limite é 800 ms, sem repetição. Credenciais ausentes, falta de pistas de roteamento,
-respostas inválidas e falhas usam a ordem por regras, com motivo sanitizado em
-`snapshot.routing`. A versão efetiva do modelo, duração e bytes do pedido também
-ficam nesse bloco. Para experimentos reproduzíveis, configure um modelo versionado
-em vez do alias e registre o modelo retornado.
+A chave permanece no servidor. O adaptador envia ao provedor somente ato, pistas de ano e região e cobertura dos nós; não envia nomes, identificadores sintéticos, registros ou identificadores de consulta. Jev ordena fontes, sem confirmar identidade ou excluir nós do escopo.
 
-O histórico guarda presença de nome, mas não o nome nem o token. Comparações
-públicas incluem nome exato, distância do ano e concordância da região, sem retornar
-os dados pessoais. `metrics.inference_ms` mede a priorização (também no fallback);
-`metrics.execution_ms` inclui leitura de metadados, priorização, preparação e busca,
-mas exclui a gravação final e transporte HTTP. O benchmark mede duração total da
-execução em memória, sem representar desempenho de PostgreSQL ou rede federada.
+Credenciais ausentes, falta de pistas, respostas inválidas ou falhas acionam a ordenação por regras, com motivo registrado. O limite da chamada é 800 ms, sem repetição. Para reproduzir experimentos, utilize um modelo versionado e registre a versão efetivamente retornada.
 
-```sh
-python -m ref05.person_experiments
-# Opt-in: faz chamadas pagas ao provedor usando somente as pistas sintéticas:
-python -m ref05.person_experiments --live-jev --output output/person_live.json
-```
+Não há atualização probabilística por rodada nem calibração de probabilidades. Ganhos de recuperação ou velocidade dependem do cenário e não são garantidos.
 
-O relatório compara ordem fixa, regras e Jev nas mesmas consultas, duas sementes
-reservadas e quatro orçamentos. Sem `--live-jev`, Jev aparece explicitamente como
-ignorado. Mede recall de candidatos, alvo recuperado, contatos, bytes, fallback e
-latência. Ganhos de velocidade ou recall não são presumidos. `output/person_experiments.json`
-registra a execução local sem provedor.
+## Geração de dados sintéticos
 
-Este protótipo implementa minimização, não certificação de conformidade LGPD.
-Uso real exige avaliação de finalidade, base legal, retenção, autorização, contrato
-com provedor e eventual transferência internacional. Pistas parciais não são
-automaticamente dados anônimos.
-
-## Gerar mais dados fictícios para testes
-
-O módulo `ref05.fake_data` usa [Faker com locale pt_BR](https://faker.readthedocs.io/en/stable/locales/pt_BR.html)
-para gerar nomes brasileiros **localmente**, sem API, chave ou envio de informações.
-Instale as dependências atualizadas (`pip install -r requirements.txt`).
+O gerador utiliza Faker com configuração brasileira para criar nomes localmente, sem chamadas externas. Os registros incluem identificador sintético, nó, ato, nome, ano e região; não incluem CPF, telefone ou endereço.
 
 ```sh
 python -m ref05.fake_data --records 50000 --nodes 60 --seed 1234 --output output/fake_people_50k.json
 ```
 
-O arquivo contém `manifest`, `nodes`, `records` e `examples`. Os registros têm o
-mesmo formato do projeto: ID e token sintéticos, nó, ato, nome, ano do evento e
-região. Não são gerados CPFs, telefones ou endereços. Os três atos são distribuídos
-em proporções iguais, com diferença máxima de um registro; a distribuição entre
-nós é desigual para exercitar orçamento e priorização.
-
-Opções: `--records` (padrão 10.000), `--nodes` (60, máximo 10.000), `--seed` (1234),
-`--missing-rate` (0,10 por campo: nome, ano e região) e `--homonym-rate` (0,15 de
-probabilidade de reutilizar um nome anterior). Homônimos podem ocorrer também
-naturalmente; não representam necessariamente a mesma pessoa. Os campos ausentes
-são independentes. Ano e região conhecidos ficam nos limites aceitos pela API.
-A mesma configuração e versão fixada do Faker reproduzem exatamente o lote.
-Configurações diferentes geram novos IDs de lote e registros.
-
-Há até 20 exemplos de nomes completos/parciais, acentos/caixa, pistas ausentes e
-pistas conflitantes, além de um exemplo sem correspondência. Cada exemplo contém
-um `request` pronto para `POST /consultas` e `expected_candidate_ids` em ordem.
-Essas expectativas abrangem **somente o lote exportado**, com todos os nós normais,
-100% de orçamento e prazo suficiente. Nomes ausentes não são recuperáveis pela
-busca por pessoa. Em banco com outros lotes podem aparecer candidatos adicionais.
-O arquivo de referência não é enviado a Jev.
-
-Para acrescentar os registros ao banco sintético já migrado e inicializado, configure
-`DATABASE_URL` e acrescente `--load-db`:
+Para acrescentar o lote ao banco configurado em `DATABASE_URL`, adicione `--load-db`:
 
 ```sh
-python -m ref05.fake_data --records 50000 --seed 1234 --output output/fake_people_50k.json --load-db
+python -m ref05.fake_data --records 50000 --nodes 60 --seed 1234 --output output/fake_people_50k.json --load-db
 ```
 
-A carga é transacional, preserva histórico, dados anteriores e configuração dos nós;
-repetir o mesmo lote não duplica registros. Conflitos abortam a transação sem
-sobrescrever registros. Novos nós são criados quando necessário. O manifesto registra
-os lotes adicionais, e novas execuções guardam seus identificadores no snapshot.
-O arquivo de saída é reutilizado se for idêntico; conteúdo diferente exige outro
-caminho. Exportar sem `--load-db` não modifica o banco.
+`--records` indica o tamanho do lote adicional, não o total final do banco. A carga é transacional, preserva dados anteriores e não duplica o mesmo lote. A mesma configuração e versão do Faker reproduzem o lote. Configurações diferentes exigem outro caminho de saída quando o arquivo existente tiver conteúdo diferente.
 
-Com Docker, reconstrua para instalar Faker e execute:
+Os atos são distribuídos em proporções aproximadamente iguais e os nós recebem quantidades desiguais. O gerador inclui homônimos, campos ausentes e exemplos de consulta. Essa distribuição serve aos testes e não representa estatisticamente a população brasileira.
+
+## Verificação e experimentos
+
+Execute os testes na raiz do projeto, com as dependências instaladas:
 
 ```sh
-./scripts/docker.sh up
-docker compose exec app python -m ref05.fake_data --records 50000 --output /tmp/fake_people_50k.json --load-db
-docker compose cp app:/tmp/fake_people_50k.json output/fake_people_50k.json
+python -m unittest discover -s tests -v
 ```
 
-O script reconhece as variáveis `POSTGRES_*` do contêiner. A expansão altera o total
-de nós/registros: execute testes integrados e demonstrações com contagens fixas em
-um banco isolado com a carga padrão. Não use a geração como representação estatística
-da população brasileira. Nomes aleatórios podem coincidir com nomes reais; todos
-os registros deste gerador são sintéticos.
-
-`output/fake_people.json` contém um lote inicial de 10.000 registros, semente 1234,
-e 21 exemplos, pronto para inspeção e testes offline.
-
-## Avaliação com 100.000 novos registros
-
-O lote `output/pessoas_teste_100000.json` foi carregado no PostgreSQL local
-persistente `.local-pg` (porta 55432), totalizando 101.809 registros e 60 nós.
-Não foi carregado no volume Docker, pois o daemon estava indisponível.
-Foram realizadas 504 medições HTTP com regras e 54 testes de regressão em banco
-isolado. Veja [resultados e reprodução](output/benchmark_100000/benchmark_100000.md)
-e [tempos por cenário](output/benchmark_100000/benchmark_casos.md).
-
-## Comparação ampliada da priorização
-
-Foram avaliados 840 alvos reservados retrospectivamente, sete cenários e três atos,
-comparando ordem fixa, regras e dez ordens aleatórias por caso em quatro orçamentos.
-As 40.320 execuções usaram o núcleo real sobre um snapshot somente leitura do banco,
-sem alterar os dados ou ajustar as regras.
-
-Veja [resultados comparativos](output/comparacao_ampliada/relatorio.md),
-[conclusões para apresentação](output/comparacao_ampliada/conclusoes.md) e
-[protocolo reproduzível](docs/avaliacao_ampliada.md). Os intervalos de confiança são
-pareados e estratificados por cenário/ato; a amostra não representa uma população real.
+Os testes de integração são ignorados quando `TEST_DATABASE_URL` não está definida. Para executá-los, utilize um banco de teste isolado, vazio e com as migrações aplicadas:
 
 ```sh
-python -m ref05.route_comparison
+DATABASE_URL="$TEST_DATABASE_URL" alembic upgrade head
+python -m unittest discover -s tests -v
 ```
 
-Configure `DATABASE_URL` para o banco sintético com o lote e o histórico do benchmark
-anterior. O comparador exige esse histórico para excluir alvos já vistos. Os tempos
-integrados de HTTP continuam sendo os do benchmark anterior; esta avaliação mede
-qualidade da recuperação e ranking.
+Os testes integrados alteram temporariamente nós e criam histórico. As verificações com contagens fixas devem usar a carga inicial, sem os lotes da apresentação.
+
+Demonstração determinística do núcleo, sem PostgreSQL ou provedor externo:
+
+```sh
+python -m ref05.presentation
+```
+
+O comando gera `output/apresentacao_ref05.json` com seis cenários de recuperação, falha, expansão, orçamento e divergência de pistas. Alguns cenários preservam o modo antigo por identificador sintético para verificar o núcleo; eles não representam o contrato atual da interface.
+
+Outros experimentos disponíveis:
+
+```sh
+python -m ref05.experiments --output output
+python -m ref05.person_experiments
+```
+
+O primeiro avalia cenários simulados; o segundo compara estratégias de busca por pessoa e ignora Jev quando não há solicitação explícita de chamadas ao provedor. A opção `--live-jev` realiza chamadas potencialmente pagas.
+
+## Relatórios e evidências
+
+| Documento | Conteúdo |
+|---|---|
+| [Resultados preliminares](output/resultados_preliminares.md) | Avaliação histórica dos cenários simulados. |
+| [Avaliação com 101.809 registros](output/benchmark_100000/benchmark_100000.md) | Medições HTTP da base anterior. |
+| [Comparação ampliada](output/comparacao_ampliada/relatorio.md) | Comparação de estratégias sobre uma cópia de leitura da base anterior. |
+| [Avaliação posterior com 1.101.809 registros](output/avaliacao_1000000/README.md) | Experimento separado da versão apresentada. |
+
+Os relatórios documentam as versões em que foram produzidos; instruções antigas de interface e autenticação podem diferir da entrega atual. As medições do núcleo em memória não representam o desempenho de uma federação distribuída ou do PostgreSQL. Os volumes em bytes medem conteúdo lógico em JSON, sem os cabeçalhos de transporte.
+
+## Limitações e continuidade
+
+O sistema é um protótipo acadêmico local e não emite certidões nem valida identidade civil. A autenticação e as permissões locais estão implementadas; fontes remotas distribuídas, calibração probabilística e validação com cenários operacionais reais permanecem como possibilidades de continuidade.
+
+O histórico persiste resultados e decisões, sem armazenar o nome ou o identificador sintético informado na consulta. Pistas parciais não são automaticamente anônimas. O projeto demonstra minimização de consultas e dados, sem certificar conformidade com a LGPD. Uma utilização real exige avaliação própria de finalidade, base legal, retenção, autorizações e relação com eventuais provedores externos.
 
 
-### Local accounts and place permissions
+## Priorização híbrida
 
-Run migrations before starting: `python -m alembic upgrade head`.
-Set `DATABASE_URL`, `ADMIN_USERNAME` and `ADMIN_PASSWORD` (nonempty),
-then run `python -m ref05.accounts` to create the administrator idempotently.
-Open the application, sign in, and use Administrar usuários to create accounts
-with a home state and city/region grants. Region grants include their cities.
-Set `COOKIE_SECURE=1` when serving over HTTPS.
+O padrão é `SEARCH_PRIORITIZER=hybrid`. Regras ordenam por ato, região e ano;
+o Jev desempata somente o grupo que atravessa o orçamento de nós. O identificador
+resolve pontuações iguais. Não há chamada com orçamento integral, sem empate
+na fronteira ou sem pistas. Há no máximo uma chamada, com limite de 800 ms;
+falhas preservam a ordem por regras. `rules` e `jev` continuam disponíveis.
+A auditoria distingue estratégia solicitada, provedor efetivo, pontuações,
+chamadas dispensadas e fallback. Pontuações não são probabilidades de localização.
 
-API mutations require `X-Requested-With: BuscaFederada`. Sign in with
-`POST /auth/login` using username/password JSON and retain the session cookie.
-Searches accept `scope_place_id`; omission searches all permitted cities.
-`GET /places` supplies catalog IDs replacing R1–R6. `GET /health` is public.
-An RS user cannot receive SC grants or search SC nodes. Admins can search all states.
-
-Login is available at `/login.html`; administrators land on `/admin.html`.
-The admin page lists accounts with Editar and Excluir actions. Excluir asks for
-confirmation, permanently deletes a regular account, and revokes its sessions.
-Administrator accounts are protected. Existing search execution history is retained.
-
-A finalidade não aparece mais no formulário: a API a determina automaticamente pelo tipo de ato. Requisições antigas podem continuar enviando `purpose`, desde que corresponda ao ato.
-
-
-A interface de consulta utiliza exclusivamente dados da pessoa. O contrato atual
-é `{"act":"nascimento","person":{"name":"Ana Sintético","year":2000},"budget_fraction":1}`.
-O seletor de modo e a entrada por token foram retirados; a API rejeita o campo
-`token`. Históricos e ferramentas de experimentação anteriores são preservados.
+`python -m ref05.person_experiments --live-jev --output output/hybrid_experiments.json`
+compara as quatro estratégias com chamadas reais potencialmente pagas. Sem
+essa opção, as estratégias externas são ignoradas. A busca é simulada em memória;
+resultados anteriores não representam o híbrido, e ganhos não são garantidos.

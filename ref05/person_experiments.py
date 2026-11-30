@@ -32,7 +32,7 @@ async def evaluate(live=False):
                             candidates.append(Record(r['id'], r['act'], r['token'], score))
                 return Response('candidatos' if candidates else 'sem_resultado', tuple(candidates))
             for fraction in (.25, .5, .75, 1.):
-                for strategy in ('fixed', 'rules', 'jev'):
+                for strategy in ('fixed', 'rules', 'jev', 'hybrid'):
                     began = time.perf_counter()
                     info = dict(elapsed_ms=0, request_bytes=0, fallback_reason=None, model=None)
                     if strategy == 'fixed':
@@ -40,7 +40,7 @@ async def evaluate(live=False):
                     elif strategy == 'rules':
                         ordered = prioritize(query, nodes)
                     elif live:
-                        ordered, info = await order_nodes(query, nodes, provider='jev')
+                        ordered, info = await order_nodes(query, nodes, provider=strategy, fraction=fraction)
                     else:
                         rows.append(dict(seed=seed, budget=fraction, strategy=strategy, skipped='live_provider_disabled'))
                         continue
@@ -51,9 +51,11 @@ async def evaluate(live=False):
                         contacted_nodes=len(result.contacted), request_bytes=result.request_bytes,
                         response_bytes=result.response_bytes, inference_bytes=info['request_bytes'],
                         inference_ms=info['elapsed_ms'], total_ms=(time.perf_counter()-began)*1000,
-                        fallback_reason=info['fallback_reason'], model=info['model']))
+                        fallback_reason=info['fallback_reason'], model=info['model'],
+                        query_case=f"{seed}-{target['id']}", provider=info.get('provider', strategy),
+                        skip_reason=info.get('skip_reason'), scores=info.get('scores', {})))
     summary = {}
-    for strategy in ('fixed', 'rules', 'jev'):
+    for strategy in ('fixed', 'rules', 'jev', 'hybrid'):
         measured = [r for r in rows if r['strategy'] == strategy and 'skipped' not in r]
         if not measured:
             summary[strategy] = dict(skipped='live_provider_disabled')
@@ -68,7 +70,16 @@ async def evaluate(live=False):
             mean_inference_ms=mean(r['inference_ms'] for r in measured),
             latency_p95_ms=latency[math.ceil(.95 * len(latency)) - 1])
     return dict(summary=summary, synthetic=True, held_out_seeds=[101,202], live_jev=live,
-                scope='In-memory functional comparison; excludes PostgreSQL and HTTP overhead.', rows=rows)
+                scope='In-memory functional comparison; excludes PostgreSQL and HTTP overhead.', rows=rows,
+                by_strategy_budget={f'{strategy}-{budget}': dict(
+                    executions=len(group), target_retrieval_rate=mean(r['target_retrieved'] for r in group),
+                    candidate_recall=mean(r['candidate_recall'] for r in group),
+                    mean_total_ms=mean(r['total_ms'] for r in group),
+                    fallbacks=sum(r['fallback_reason'] is not None for r in group),
+                    skipped_calls=sum(r.get('skip_reason') is not None for r in group),
+                    actual_providers={p: sum(r.get('provider') == p for r in group) for p in ('fixed','rules','jev','hybrid')})
+                    for strategy in ('fixed','rules','jev','hybrid') for budget in (.25,.5,.75,1.)
+                    if (group := [r for r in rows if r['strategy']==strategy and r['budget']==budget and 'skipped' not in r])})
 
 
 if __name__ == '__main__':

@@ -12,10 +12,11 @@ def explain(query, node):
         'Período compatível' if node['year_start'] <= query.year <= node['year_end'] else 'Período diferente da pista'])
 
 
+def compatibility(query, node):
+    return (-int(query.act in node['acts']),
+            -int(query.region is not None and query.region == node['region']),
+            -int(query.year is not None and node['year_start'] <= query.year <= node['year_end']))
+
+
 def prioritize(query, nodes):
-    def key(n):
-        return (-int(query.act in n['acts']),
-                -int(query.region is not None and query.region == n['region']),
-                -int(query.year is not None and n['year_start'] <= query.year <= n['year_end']),
-                n['id'])
-    return [n['id'] for n in sorted(nodes, key=key)]
+    return [n['id'] for n in sorted(nodes, key=lambda n: (*compatibility(query, n), n['id']))]

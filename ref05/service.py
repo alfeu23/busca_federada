@@ -91,7 +91,7 @@ def prepare(sessions, query, fraction, routing=None, prepared_nodes=None):
                         budget=math.ceil(fraction * len(nodes)),
                         eligible=[n['id'] for n in nodes], ordered=ordered,
                         nodes=nodes, routing=routing[1] if routing else None,
-                        priority_explanations=[explain(query, node_by_id[node]) for node in ordered],
+                        priority_explanations=[dict(explain(query, node_by_id[node]), jev_score=routing[1].get('scores', {}).get(node) if routing else None) for node in ordered],
                         verifications=list(route.verifications))
         session.add(Execution(id=query.id, status='em_andamento', snapshot=snapshot))
     return nodes, ordered, route, policy
@@ -151,7 +151,7 @@ def finish(sessions, query_id, result):
 async def execute(sessions, query, fraction, allowed=None, owner=None):
     began = time.perf_counter()
     metadata = [n for n in await asyncio.to_thread(list_nodes, sessions) if n['enabled'] and (allowed is None or n['region'] in allowed)]
-    routing = await order_nodes(query, metadata)
+    routing = await order_nodes(query, metadata, fraction=fraction)
     nodes, ordered, route, policy = await asyncio.to_thread(prepare, sessions, query, fraction, routing, metadata)
     with sessions.begin() as session:
         row = session.get(Execution, query.id)

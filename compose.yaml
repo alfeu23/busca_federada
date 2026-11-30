@@ -2,7 +2,7 @@ services:
   app:
     build: .
     environment:
-      SEARCH_PRIORITIZER: ${SEARCH_PRIORITIZER:-rules}
+      SEARCH_PRIORITIZER: ${SEARCH_PRIORITIZER:-hybrid}
       TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
       JEV_MODEL: ${JEV_MODEL:-jev-latest}
       POSTGRES_USER: ref05
